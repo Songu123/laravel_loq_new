@@ -1,0 +1,228 @@
+/* ========================================
+   UNIFIED THEME COLOR SYSTEM
+   Centralized color management for both Teacher & Student dashboards
+   
+   🎨 HOW TO USE:
+   1. Thay đổi màu ở đây (section COLOR PALETTE)
+   2. Tất cả dashboard sẽ tự động cập nhật
+   3. Không cần chỉnh sửa ở file khác
+   
+   📝 NOTES:
+   - Student và Teacher dùng chung màu gradient
+   - Chỉ cần thay đổi HEX code ở đây
+   - Tự động áp dụng cho buttons, badges, pagination, etc.
+   ======================================== */
+
+/* ========================================
+   🎨 COLOR PALETTE
+   Thay đổi màu tại đây để đồng bộ toàn bộ hệ thống
+   ======================================== */
+
+:root {
+    /* === PRIMARY COLOR (Purple Gradient) === */
+    --theme-primary: #667eea;              /* Light Purple */
+    --theme-primary-dark: #764ba2;         /* Dark Purple */
+    --theme-primary-rgb: 102, 126, 234;    /* RGB for alpha */
+    
+    /* === SUCCESS COLOR (Green Gradient) === */
+    --theme-success: #4ade80;              /* Light Green */
+    --theme-success-dark: #22c55e;         /* Dark Green */
+    --theme-success-rgb: 74, 222, 128;     /* RGB for alpha */
+    
+    /* === INFO COLOR (Blue Gradient) === */
+    --theme-info: #60a5fa;                 /* Light Blue */
+    --theme-info-dark: #3b82f6;            /* Dark Blue */
+    --theme-info-rgb: 96, 165, 250;        /* RGB for alpha */
+    
+    /* === WARNING COLOR (Yellow/Orange Gradient) === */
+    --theme-warning: #fbbf24;              /* Light Yellow */
+    --theme-warning-dark: #f59e0b;         /* Dark Orange */
+    --theme-warning-rgb: 251, 191, 36;     /* RGB for alpha */
+    
+    /* === DANGER COLOR (Red Gradient) === */
+    --theme-danger: #f87171;               /* Light Red */
+    --theme-danger-dark: #ef4444;          /* Dark Red */
+    --theme-danger-rgb: 248, 113, 113;     /* RGB for alpha */
+    
+    /* === SECONDARY COLOR (Gray Gradient) === */
+    --theme-secondary: #9ca3af;            /* Light Gray */
+    --theme-secondary-dark: #6b7280;       /* Dark Gray */
+    --theme-secondary-rgb: 156, 163, 175;  /* RGB for alpha */
+    
+    /* === NEUTRAL COLORS === */
+    --theme-white: #ffffff;
+    --theme-black: #000000;
+    --theme-gray-50: #f9fafb;
+    --theme-gray-100: #f3f4f6;
+    --theme-gray-200: #e5e7eb;
+    --theme-gray-300: #d1d5db;
+    --theme-gray-400: #9ca3af;
+    --theme-gray-500: #6b7280;
+    --theme-gray-600: #4b5563;
+    --theme-gray-700: #374151;
+    --theme-gray-800: #1f2937;
+    --theme-gray-900: #111827;
+    
+    /* === GRADIENT PRESETS === */
+    --gradient-primary: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
+    --gradient-success: linear-gradient(135deg, var(--theme-success) 0%, var(--theme-success-dark) 100%);
+    --gradient-info: linear-gradient(135deg, var(--theme-info) 0%, var(--theme-info-dark) 100%);
+    --gradient-warning: linear-gradient(135deg, var(--theme-warning) 0%, var(--theme-warning-dark) 100%);
+    --gradient-danger: linear-gradient(135deg, var(--theme-danger) 0%, var(--theme-danger-dark) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--theme-secondary) 0%, var(--theme-secondary-dark) 100%);
+    
+    /* === SHADOW PRESETS === */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Primary Shadows with color */
+    --shadow-primary: 0 4px 12px rgba(var(--theme-primary-rgb), 0.3);
+    --shadow-primary-hover: 0 6px 16px rgba(var(--theme-primary-rgb), 0.4);
+    --shadow-success: 0 4px 12px rgba(var(--theme-success-rgb), 0.3);
+    --shadow-success-hover: 0 6px 16px rgba(var(--theme-success-rgb), 0.4);
+    --shadow-info: 0 4px 12px rgba(var(--theme-info-rgb), 0.3);
+    --shadow-info-hover: 0 6px 16px rgba(var(--theme-info-rgb), 0.4);
+    --shadow-warning: 0 4px 12px rgba(var(--theme-warning-rgb), 0.3);
+    --shadow-warning-hover: 0 6px 16px rgba(var(--theme-warning-rgb), 0.4);
+    --shadow-danger: 0 4px 12px rgba(var(--theme-danger-rgb), 0.3);
+    --shadow-danger-hover: 0 6px 16px rgba(var(--theme-danger-rgb), 0.4);
+    
+    /* === BORDER RADIUS === */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    
+    /* === TRANSITIONS === */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   🔄 COMPATIBILITY ALIASES
+   Map old variable names to new unified names
+   ======================================== */
+
+:root {
+    /* Student Dashboard Compatibility */
+    --student-primary: var(--theme-primary);
+    --student-primary-dark: var(--theme-primary-dark);
+    --student-success: var(--theme-success);
+    --student-success-dark: var(--theme-success-dark);
+    --student-info: var(--theme-info);
+    --student-info-dark: var(--theme-info-dark);
+    --student-warning: var(--theme-warning);
+    --student-warning-dark: var(--theme-warning-dark);
+    --student-danger: var(--theme-danger);
+    --student-danger-dark: var(--theme-danger-dark);
+    --student-secondary: var(--theme-secondary);
+    --student-secondary-dark: var(--theme-secondary-dark);
+}
+
+/* ========================================
+   📋 USAGE EXAMPLES
+   ======================================== */
+
+/*
+1. THAY ĐỔI MÀU PRIMARY (Tím → Xanh dương):
+   --theme-primary: #3b82f6;
+   --theme-primary-dark: #1d4ed8;
+   --theme-primary-rgb: 59, 130, 246;
+
+2. THAY ĐỔI MÀU SUCCESS (Xanh lá → Xanh ngọc):
+   --theme-success: #14b8a6;
+   --theme-success-dark: #0d9488;
+   --theme-success-rgb: 20, 184, 166;
+
+3. THAY ĐỔI MÀU WARNING (Vàng → Cam):
+   --theme-warning: #f97316;
+   --theme-warning-dark: #ea580c;
+   --theme-warning-rgb: 249, 115, 22;
+
+4. SỬ DỤNG GRADIENT:
+   background: var(--gradient-primary);
+   background: var(--gradient-success);
+
+5. SỬ DỤNG SHADOW:
+   box-shadow: var(--shadow-primary);
+   box-shadow: var(--shadow-lg);
+
+6. SỬ DỤNG BORDER RADIUS:
+   border-radius: var(--radius-md);
+   border-radius: var(--radius-lg);
+
+7. SỬ DỤNG TRANSITION:
+   transition: all var(--transition-base);
+*/
+
+/* ========================================
+   🎨 POPULAR COLOR SCHEMES
+   Uncomment để thử các theme màu khác
+   ======================================== */
+
+/* === BLUE THEME === */
+/*
+:root {
+    --theme-primary: #3b82f6;
+    --theme-primary-dark: #1d4ed8;
+    --theme-primary-rgb: 59, 130, 246;
+}
+*/
+
+/* === GREEN THEME === */
+/*
+:root {
+    --theme-primary: #10b981;
+    --theme-primary-dark: #059669;
+    --theme-primary-rgb: 16, 185, 129;
+}
+*/
+
+/* === ORANGE THEME === */
+/*
+:root {
+    --theme-primary: #f97316;
+    --theme-primary-dark: #ea580c;
+    --theme-primary-rgb: 249, 115, 22;
+}
+*/
+
+/* === PINK THEME === */
+/*
+:root {
+    --theme-primary: #ec4899;
+    --theme-primary-dark: #db2777;
+    --theme-primary-rgb: 236, 72, 153;
+}
+*/
+
+/* === TEAL THEME === */
+/*
+:root {
+    --theme-primary: #14b8a6;
+    --theme-primary-dark: #0d9488;
+    --theme-primary-rgb: 20, 184, 166;
+}
+*/
+
+/* === INDIGO THEME === */
+/*
+:root {
+    --theme-primary: #6366f1;
+    --theme-primary-dark: #4f46e5;
+    --theme-primary-rgb: 99, 102, 241;
+}
+*/
+
+/* === RED THEME === */
+/*
+:root {
+    --theme-primary: #ef4444;
+    --theme-primary-dark: #dc2626;
+    --theme-primary-rgb: 239, 68, 68;
+}
+*/

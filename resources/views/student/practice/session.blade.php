@@ -15,7 +15,7 @@
 }
 
 .question-header {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    background: linear-gradient(135deg, var(--student-primary, #667eea) 0%, var(--student-primary-dark, #764ba2) 100%);
     color: white;
     padding: 1.5rem;
     border-radius: 0.5rem 0.5rem 0 0;
@@ -40,15 +40,15 @@
 }
 
 .question-nav-btn:hover {
-    border-color: #0d6efd;
-    color: #0d6efd;
+    border-color: var(--student-primary, #667eea);
+    color: var(--student-primary, #667eea);
 }
 
 .question-nav-btn.active {
-    background: #0d6efd;
+    background: var(--student-primary, #667eea);
     color: white;
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.3);
+    border-color: var(--student-primary, #667eea);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
 }
 
 .question-nav-btn.answered {
@@ -73,14 +73,14 @@
 }
 
 .option-card:hover {
-    border-color: #0d6efd;
+    border-color: var(--student-primary, #667eea);
     background: #f8f9fa;
     transform: translateX(5px);
 }
 
 .option-card.selected {
-    border-color: #0d6efd;
-    background: #e7f1ff;
+    border-color: var(--student-primary, #667eea);
+    background: rgba(102, 126, 234, 0.1);
 }
 
 .option-card input[type="radio"] {
@@ -92,7 +92,7 @@
 .timer {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #0d6efd;
+    color: var(--student-primary, #667eea);
 }
 
 .timer.warning {
@@ -118,7 +118,7 @@
 
 .progress-bar-practice .progress {
     height: 100%;
-    background: linear-gradient(90deg, #0d6efd 0%, #0a58ca 100%);
+    background: linear-gradient(90deg, var(--student-primary, #667eea) 0%, var(--student-primary-dark, #764ba2) 100%);
     border-radius: 4px;
     transition: width 0.3s;
 }
@@ -164,11 +164,11 @@
                 </h6>
                 <div class="d-flex gap-3 small">
                     <div>
-                        <span class="badge" style="background: #0d6efd; width: 20px; height: 20px; display: inline-block;"></span>
+                        <span class="badge bg-gradient-primary" style="width: 20px; height: 20px; display: inline-block;"></span>
                         <span class="ms-1">Đang làm</span>
                     </div>
                     <div>
-                        <span class="badge" style="background: #198754; width: 20px; height: 20px; display: inline-block;"></span>
+                        <span class="badge bg-success" style="width: 20px; height: 20px; display: inline-block;"></span>
                         <span class="ms-1">Đã trả lời</span>
                     </div>
                     <div>

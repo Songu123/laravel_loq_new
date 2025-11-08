@@ -263,7 +263,7 @@
                             </a>
                         </div>
                     @else
-                        <div class="d-flex gap-3 flex-wrap">
+                        <div class="d-flex gap-3 flex-wrap align-items-center">
                             @if(Auth::user()->isStudent())
                                 <a href="{{ route('student.dashboard') }}" class="btn btn-light btn-lg px-4">
                                     <i class="bi bi-speedometer2 me-2"></i>
@@ -280,6 +280,24 @@
                                     Dashboard Admin
                                 </a>
                             @endif
+                            
+                            <div class="dropdown">
+                                <button class="btn btn-outline-light btn-lg px-4 dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle me-2"></i>
+                                    {{ Auth::user()->name }}
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li>
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            @csrf
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="bi bi-box-arrow-right me-2"></i>
+                                                Đăng xuất
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     @endguest
                     

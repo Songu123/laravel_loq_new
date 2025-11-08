@@ -1,19 +1,24 @@
-@extends('layouts.app')
+@extends('layouts.teacher-dashboard')
 
-@section('content')
-<div class="container py-4">
+@section('teacher-dashboard-content')
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">
+                <i class="bi bi-robot text-primary"></i>
+                Tạo câu hỏi từ PDF bằng AI
+            </h2>
+            <p class="text-muted mb-0">Upload file PDF trắc nghiệm để tự động trích xuất câu hỏi</p>
+        </div>
+        <a href="{{ route('teacher.dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Quay lại
+        </a>
+    </div>
+
     <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <!-- Header -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h2 class="mb-1">
-                        <i class="bi bi-robot text-primary"></i>
-                        Tạo câu hỏi từ PDF bằng AI
-                    </h2>
-                    <p class="text-muted mb-0">Upload file PDF trắc nghiệm để tự động trích xuất câu hỏi</p>
-                </div>
-            </div>
+        <div class="col-lg-10">
 
             <!-- Info Card -->
             <div class="card border-info mb-4">
@@ -185,9 +190,6 @@
                                 <i class="bi bi-magic me-2"></i>
                                 <span id="submitText">Trích xuất câu hỏi</span>
                             </button>
-                            <a href="{{ route('teacher.dashboard') }}" class="btn btn-outline-secondary btn-lg">
-                                <i class="bi bi-x-lg"></i>
-                            </a>
                         </div>
                     </form>
                 </div>

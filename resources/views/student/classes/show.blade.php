@@ -37,7 +37,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <span>Đề thi trong lớp</span>
-            <span class="badge bg-primary">{{ $class->exams->count() }}</span>
+            <span class="badge bg-gradient-primary">{{ $class->exams->count() }}</span>
         </div>
         <div class="card-body p-0">
             @if($class->exams->isEmpty())

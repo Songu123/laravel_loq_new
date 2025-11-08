@@ -10,6 +10,7 @@ use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Log;
 
 class StudentController extends Controller
 {
@@ -95,6 +96,41 @@ class StudentController extends Controller
             ? round(($ranking / $totalUsers) * 100) 
             : 0;
 
+        // Chart Data - Last 7 days study progress
+        $chartData = [
+            '7days' => $this->getStudyChartData($userId, 7),
+            '30days' => $this->getStudyChartData($userId, 30),
+            '3months' => $this->getStudyChartData($userId, 90),
+            '1year' => $this->getStudyChartData($userId, 365)
+        ];
+        
+        // Debug: Ensure data is valid
+        if (empty($chartData['7days']['labels'])) {
+            // Use sample data if no real data
+            $chartData = [
+                '7days' => [
+                    'labels' => ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+                    'examCounts' => [0, 0, 0, 0, 0, 0, 0],
+                    'averageScores' => [0, 0, 0, 0, 0, 0, 0]
+                ],
+                '30days' => [
+                    'labels' => [],
+                    'examCounts' => [],
+                    'averageScores' => []
+                ],
+                '3months' => [
+                    'labels' => [],
+                    'examCounts' => [],
+                    'averageScores' => []
+                ],
+                '1year' => [
+                    'labels' => [],
+                    'examCounts' => [],
+                    'averageScores' => []
+                ]
+            ];
+        }
+
         return view('student.dashboard', compact(
             'availableExams',
             'completedExams',
@@ -111,8 +147,98 @@ class StudentController extends Controller
             'newExamsThisWeek',
             'lastMonthAverage',
             'highScoreCount',
-            'rankPercentage'
+            'rankPercentage',
+            'chartData'
         ));
+    }
+    
+    /**
+     * Get study chart data for specified number of days
+     */
+    public function getStudyChartData($userId, $days = 7)
+    {
+        $labels = [];
+        $examCounts = [];
+        $averageScores = [];
+        
+        // Determine grouping based on period
+        if ($days <= 7) {
+            // Show individual days for 7 days
+            for ($i = $days - 1; $i >= 0; $i--) {
+                $date = now()->subDays($i);
+                
+                // Use Carbon's dayOfWeek (0=Sunday, 6=Saturday)
+                $dayOfWeek = $date->dayOfWeek;
+                $shortDays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+                $labels[] = $shortDays[$dayOfWeek];
+                
+                // Count exams completed on this day
+                $dayAttempts = ExamAttempt::forUser($userId)
+                    ->whereDate('completed_at', $date->toDateString())
+                    ->get();
+                
+                $examCounts[] = $dayAttempts->count();
+                $averageScores[] = round($dayAttempts->avg('percentage') ?? 0, 1);
+            }
+        } elseif ($days <= 30) {
+            // Show individual days for 30 days
+            for ($i = $days - 1; $i >= 0; $i--) {
+                $date = now()->subDays($i);
+                $labels[] = $date->format('d/m');
+                
+                // Count exams completed on this day
+                $dayAttempts = ExamAttempt::forUser($userId)
+                    ->whereDate('completed_at', $date->toDateString())
+                    ->get();
+                
+                $examCounts[] = $dayAttempts->count();
+                $averageScores[] = round($dayAttempts->avg('percentage') ?? 0, 1);
+            }
+        } elseif ($days <= 90) {
+            // Group by week for 3 months (up to 90 days)
+            $weeks = ceil($days / 7);
+            for ($i = $weeks - 1; $i >= 0; $i--) {
+                $startDate = now()->subWeeks($i + 1)->startOfWeek();
+                $endDate = now()->subWeeks($i)->endOfWeek();
+                
+                // Only show if within range
+                if ($startDate->diffInDays(now()) <= $days) {
+                    $labels[] = $startDate->format('d/m') . '-' . $endDate->format('d/m');
+                    
+                    // Count exams completed in this week
+                    $weekAttempts = ExamAttempt::forUser($userId)
+                        ->whereBetween('completed_at', [$startDate, $endDate])
+                        ->get();
+                    
+                    $examCounts[] = $weekAttempts->count();
+                    $averageScores[] = round($weekAttempts->avg('percentage') ?? 0, 1);
+                }
+            }
+        } else {
+            // Group by month for 1 year (365 days)
+            $months = 12;
+            for ($i = $months - 1; $i >= 0; $i--) {
+                $startDate = now()->subMonths($i + 1)->startOfMonth();
+                $endDate = now()->subMonths($i)->endOfMonth();
+                
+                // Month label (e.g., "T1", "T2", ... "T12")
+                $labels[] = 'T' . ($endDate->month);
+                
+                // Count exams completed in this month
+                $monthAttempts = ExamAttempt::forUser($userId)
+                    ->whereBetween('completed_at', [$startDate, $endDate])
+                    ->get();
+                
+                $examCounts[] = $monthAttempts->count();
+                $averageScores[] = round($monthAttempts->avg('percentage') ?? 0, 1);
+            }
+        }
+        
+        return [
+            'labels' => $labels,
+            'examCounts' => $examCounts,
+            'averageScores' => $averageScores
+        ];
     }
     
     /**

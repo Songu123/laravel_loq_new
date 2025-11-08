@@ -1,0 +1,945 @@
+/* ========================================
+   STUDENT DASHBOARD - MODERN GRADIENT THEME
+   Color Palette: Purple/Pink Gradient (Same as Teacher)
+   ======================================== */
+
+/* ========== COLOR VARIABLES ========== */
+:root {
+    --student-primary: #667eea;
+    --student-primary-dark: #764ba2;
+    --student-blue: #3b82f6;
+    --student-blue-dark: #2563eb;
+    --student-success: #4ade80;
+    --student-success-dark: #22c55e;
+    --student-info: #60a5fa;
+    --student-info-dark: #3b82f6;
+    --student-warning: #fbbf24;
+    --student-warning-dark: #f59e0b;
+    --student-danger: #f87171;
+    --student-danger-dark: #ef4444;
+    --student-secondary: #9ca3af;
+    --student-secondary-dark: #6b7280;
+}
+
+/* ========== TOP NAVBAR ========== */
+.top-navbar {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+}
+
+.user-avatar {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%) !important;
+}
+
+/* ========== TEXT COLORS ========== */
+.text-primary {
+    color: var(--student-primary) !important;
+}
+
+.text-success {
+    color: var(--student-success) !important;
+}
+
+.text-info {
+    color: var(--student-info) !important;
+}
+
+.text-warning {
+    color: var(--student-warning) !important;
+}
+
+.text-danger {
+    color: var(--student-danger) !important;
+}
+
+/* ========== BACKGROUND GRADIENTS ========== */
+.bg-primary,
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-secondary {
+    background: linear-gradient(135deg, var(--student-secondary) 0%, var(--student-secondary-dark) 100%) !important;
+    color: white !important;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--student-primary-dark) 0%, var(--student-primary) 100%);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-success:hover {
+    box-shadow: 0 6px 16px rgba(74, 222, 128, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-info:hover {
+    box-shadow: 0 6px 16px rgba(96, 165, 250, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-warning:hover {
+    box-shadow: 0 6px 16px rgba(251, 191, 36, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(248, 113, 113, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-danger:hover {
+    box-shadow: 0 6px 16px rgba(248, 113, 113, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--student-secondary) 0%, var(--student-secondary-dark) 100%);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== OUTLINE BUTTONS ========== */
+.btn-outline-primary {
+    color: var(--student-primary);
+    border: 2px solid var(--student-primary);
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-outline-success {
+    color: var(--student-success);
+    border: 2px solid var(--student-success);
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-outline-warning {
+    color: var(--student-warning-dark);
+    border: 2px solid var(--student-warning-dark);
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-warning:hover {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-outline-danger {
+    color: var(--student-danger);
+    border: 2px solid var(--student-danger);
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* ========== BADGES ========== */
+.badge {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) !important;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+}
+
+.badge.bg-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    color: white !important;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+}
+
+.badge.bg-secondary {
+    background: linear-gradient(135deg, var(--student-secondary) 0%, var(--student-secondary-dark) 100%) !important;
+}
+
+/* ========== BORDERS ========== */
+.border-primary {
+    border-color: var(--student-primary) !important;
+}
+
+.border-left-primary {
+    border-left: 4px solid var(--student-primary) !important;
+}
+
+.border-left-success {
+    border-left: 4px solid var(--student-success) !important;
+}
+
+.border-left-info {
+    border-left: 4px solid var(--student-info) !important;
+}
+
+.border-left-warning {
+    border-left: 4px solid var(--student-warning) !important;
+}
+
+.border-left-danger {
+    border-left: 4px solid var(--student-danger) !important;
+}
+
+/* ========== CARDS ========== */
+.card {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    border-radius: 16px 16px 0 0 !important;
+    font-weight: 700;
+    padding: 1.25rem 1.5rem;
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) !important;
+    color: white !important;
+}
+
+/* ========== ALERTS ========== */
+.alert {
+    border-radius: 12px;
+    border: none;
+    font-weight: 500;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    color: #1e40af;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #991b1b;
+}
+
+/* ========== PROGRESS BARS ========== */
+.progress {
+    height: 12px;
+    border-radius: 10px;
+    background: #e5e7eb;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    border-radius: 10px;
+}
+
+.progress-bar.bg-success {
+    background: linear-gradient(90deg, var(--student-success) 0%, var(--student-success-dark) 100%);
+}
+
+.progress-bar.bg-info {
+    background: linear-gradient(90deg, var(--student-info) 0%, var(--student-info-dark) 100%);
+}
+
+.progress-bar.bg-warning {
+    background: linear-gradient(90deg, var(--student-warning) 0%, var(--student-warning-dark) 100%);
+}
+
+.progress-bar.bg-danger {
+    background: linear-gradient(90deg, var(--student-danger) 0%, var(--student-danger-dark) 100%);
+}
+
+/* ========== FORM CONTROLS ========== */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--student-primary);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+/* ========== TABLES ========== */
+.table thead {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+}
+
+.table-hover tbody tr:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+}
+
+/* ========== LINKS ========== */
+a:not(.btn).text-primary {
+    color: var(--student-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:not(.btn).text-primary:hover {
+    color: var(--student-primary-dark);
+}
+
+/* ========== CUSTOM SCROLLBAR ========== */
+/* Scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    border-radius: 10px;
+    border: 2px solid #f1f5f9;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--student-primary-dark) 0%, var(--student-primary) 100%);
+    border-width: 1px;
+}
+
+/* Scrollbar for Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--student-primary) #f1f5f9;
+}
+
+/* ========== STAT CARDS ========== */
+.stat-card {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card .icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.stat-card .icon-box.primary {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    color: var(--student-primary);
+}
+
+.stat-card .icon-box.success {
+    background: linear-gradient(135deg, rgba(74, 222, 128, 0.15) 0%, rgba(34, 197, 94, 0.15) 100%);
+    color: var(--student-success);
+}
+
+.stat-card .icon-box.warning {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(245, 158, 11, 0.15) 100%);
+    color: var(--student-warning);
+}
+
+.stat-card .icon-box.danger {
+    background: linear-gradient(135deg, rgba(248, 113, 113, 0.15) 0%, rgba(239, 68, 68, 0.15) 100%);
+    color: var(--student-danger);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.gradient-animated {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* ========================================
+   CUSTOM GRADIENT CLASSES (Override Bootstrap)
+   Use these classes to ensure gradient colors
+   instead of Bootstrap's flat colors
+   ======================================== */
+
+/* Badge gradient classes - Override Bootstrap badges */
+.badge-gradient-success,
+.badge.badge-gradient-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.badge-gradient-info,
+.badge.badge-gradient-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.badge-gradient-warning,
+.badge.badge-gradient-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.badge-gradient-danger,
+.badge.badge-gradient-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Background gradient classes - Override Bootstrap backgrounds */
+.bg-gradient-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    color: white !important;
+}
+
+.bg-gradient-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+    color: white !important;
+}
+
+/* Text gradient classes for colored text */
+.text-gradient-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+.text-gradient-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+.text-gradient-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+.text-gradient-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+/* Progress bar gradients */
+.progress-bar.progress-bar-gradient-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+}
+
+.progress-bar.progress-bar-gradient-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+}
+
+.progress-bar.progress-bar-gradient-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+}
+
+.progress-bar.progress-bar-gradient-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+}
+
+/* Modal header gradients */
+.modal-header.modal-header-gradient-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+    color: white !important;
+}
+
+.modal-header.modal-header-gradient-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    color: white !important;
+}
+
+.modal-header.modal-header-gradient-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+    color: white !important;
+}
+
+.modal-header.modal-header-gradient-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+    color: white !important;
+}
+
+/* Border gradient classes */
+.border-gradient-success {
+    border: 2px solid var(--student-success) !important;
+}
+
+.border-gradient-info {
+    border: 2px solid var(--student-info) !important;
+}
+
+.border-gradient-warning {
+    border: 2px solid var(--student-warning) !important;
+}
+
+.border-gradient-danger {
+    border: 2px solid var(--student-danger) !important;
+}
+
+/* Icon colors with gradients */
+.icon-gradient-success {
+    color: var(--student-success) !important;
+}
+
+.icon-gradient-info {
+    color: var(--student-info) !important;
+}
+
+.icon-gradient-warning {
+    color: var(--student-warning) !important;
+}
+
+.icon-gradient-danger {
+    color: var(--student-danger) !important;
+}
+
+/* ========================================
+   CUSTOM BUTTON GRADIENT CLASSES
+   Override Bootstrap buttons with gradients
+   ======================================== */
+
+/* Gradient Success Button */
+.btn-gradient-success,
+.btn.btn-gradient-success {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gradient-success:hover,
+.btn.btn-gradient-success:hover {
+    box-shadow: 0 6px 16px rgba(74, 222, 128, 0.4) !important;
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--student-success-dark) 0%, var(--student-success) 100%) !important;
+    color: white !important;
+}
+
+.btn-gradient-success:active,
+.btn.btn-gradient-success:active {
+    transform: translateY(0);
+}
+
+/* Gradient Info Button */
+.btn-gradient-info,
+.btn.btn-gradient-info {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gradient-info:hover,
+.btn.btn-gradient-info:hover {
+    box-shadow: 0 6px 16px rgba(96, 165, 250, 0.4) !important;
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--student-info-dark) 0%, var(--student-info) 100%) !important;
+    color: white !important;
+}
+
+.btn-gradient-info:active,
+.btn.btn-gradient-info:active {
+    transform: translateY(0);
+}
+
+/* Gradient Warning Button */
+.btn-gradient-warning,
+.btn.btn-gradient-warning {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gradient-warning:hover,
+.btn.btn-gradient-warning:hover {
+    box-shadow: 0 6px 16px rgba(251, 191, 36, 0.4) !important;
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--student-warning-dark) 0%, var(--student-warning) 100%) !important;
+    color: white !important;
+}
+
+.btn-gradient-warning:active,
+.btn.btn-gradient-warning:active {
+    transform: translateY(0);
+}
+
+/* Gradient Danger Button */
+.btn-gradient-danger,
+.btn.btn-gradient-danger {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(248, 113, 113, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gradient-danger:hover,
+.btn.btn-gradient-danger:hover {
+    box-shadow: 0 6px 16px rgba(248, 113, 113, 0.4) !important;
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--student-danger-dark) 0%, var(--student-danger) 100%) !important;
+    color: white !important;
+}
+
+.btn-gradient-danger:active,
+.btn.btn-gradient-danger:active {
+    transform: translateY(0);
+}
+
+/* Outline Gradient Buttons */
+.btn-outline-gradient-success {
+    color: var(--student-success) !important;
+    border: 2px solid var(--student-success) !important;
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline-gradient-success:hover {
+    background: linear-gradient(135deg, var(--student-success) 0%, var(--student-success-dark) 100%) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline-gradient-info {
+    color: var(--student-info) !important;
+    border: 2px solid var(--student-info) !important;
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline-gradient-info:hover {
+    background: linear-gradient(135deg, var(--student-info) 0%, var(--student-info-dark) 100%) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline-gradient-warning {
+    color: var(--student-warning) !important;
+    border: 2px solid var(--student-warning) !important;
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline-gradient-warning:hover {
+    background: linear-gradient(135deg, var(--student-warning) 0%, var(--student-warning-dark) 100%) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-outline-gradient-danger {
+    color: var(--student-danger) !important;
+    border: 2px solid var(--student-danger) !important;
+    border-radius: 10px;
+    font-weight: 600;
+    background: transparent !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline-gradient-danger:hover {
+    background: linear-gradient(135deg, var(--student-danger) 0%, var(--student-danger-dark) 100%) !important;
+    color: white !important;
+    border-color: transparent !important;
+    box-shadow: 0 4px 12px rgba(248, 113, 113, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   PAGINATION GRADIENT STYLES
+   Modern pagination with gradient theme
+   ======================================== */
+
+/* Pagination container */
+.pagination {
+    gap: 0.5rem;
+}
+
+/* Pagination items */
+.pagination .page-item {
+    margin: 0 2px;
+}
+
+.pagination .page-link {
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    color: var(--student-primary);
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+}
+
+.pagination .page-link:hover {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.pagination .page-link:focus {
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    border-color: var(--student-primary);
+}
+
+/* Active page */
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) !important;
+    border-color: transparent !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    font-weight: 700;
+}
+
+.pagination .page-item.active .page-link:hover {
+    background: linear-gradient(135deg, var(--student-primary-dark) 0%, var(--student-primary) 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* Disabled page */
+.pagination .page-item.disabled .page-link {
+    color: #9ca3af;
+    background: #f9fafb;
+    border-color: #e5e7eb;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* First/Last/Previous/Next buttons */
+.pagination .page-item:first-child .page-link,
+.pagination .page-item:last-child .page-link {
+    border-radius: 10px;
+}
+
+/* Pagination size variants */
+.pagination-sm .page-link {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+}
+
+.pagination-lg .page-link {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-radius: 12px;
+}
+
+/* Gradient pagination variant */
+.pagination-gradient .page-link {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) border-box;
+}
+
+.pagination-gradient .page-link:hover {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%);
+    color: white;
+}
+
+.pagination-gradient .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--student-primary) 0%, var(--student-primary-dark) 100%) !important;
+    color: white !important;
+}

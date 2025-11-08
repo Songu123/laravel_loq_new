@@ -80,7 +80,7 @@
                                 <div class="flex-grow-1">
                                     <h5 class="card-title mb-1">{{ $exam->title }}</h5>
                                     <div class="text-muted small">
-                                        <i class="bi bi-folder" style="color: {{ $exam->category->color ?? '#4e73df' }}"></i>
+                                        <i class="bi bi-folder text-primary"></i>
                                         {{ $exam->category->name }}
                                     </div>
                                 </div>

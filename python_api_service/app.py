@@ -5,9 +5,9 @@ from typing import List, Dict
 import os
 import tempfile
 
-from models.ocr_handler import OCRHandler
-from models.nlp_processor import NLPProcessor
-from models.question_extractor import QuestionExtractor
+from services.ocr_handler import OCRHandler
+from services.nlp_processor import NLPProcessor
+from services.question_extractor import QuestionExtractor
 
 app = FastAPI(title="LOQ AI Service", version="1.0.0")
 

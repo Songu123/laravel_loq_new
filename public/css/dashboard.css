@@ -27,11 +27,71 @@
     left: 0;
     height: 100vh;
     z-index: 1000;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overflow-x: hidden;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Collapsed Sidebar (Desktop) */
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.collapsed .sidebar-brand-text,
+.sidebar.collapsed .nav-link span,
+.sidebar.collapsed .nav-section-header,
+.sidebar.collapsed .user-name,
+.sidebar.collapsed .user-role {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    overflow: hidden;
+}
+
+.sidebar.collapsed .sidebar-brand i {
+    margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding: 0.75rem 0;
+}
+
+.sidebar.collapsed .nav-link i {
+    margin-right: 0;
+}
+
+.sidebar.collapsed .nav-link.active::before {
+    width: 4px;
+}
+
+.sidebar.collapsed .sidebar-footer {
+    padding: 1rem 0.5rem;
+}
+
+.sidebar.collapsed .user-info {
+    flex-direction: column;
+    align-items: center;
+}
+
+.sidebar.collapsed .user-avatar {
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar.collapsed .user-actions {
+    margin-top: 0.5rem;
+}
+
+/* Sidebar Brand with Toggle */
+.sidebar-brand-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
 }
 
 .sidebar-header {
@@ -64,11 +124,17 @@
     padding: 0.5rem;
     border-radius: 6px;
     transition: all 0.2s ease;
+    cursor: pointer;
 }
 
 .sidebar-toggle:hover {
     background: rgba(255, 255, 255, 0.1);
     color: white;
+}
+
+.sidebar-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
 }
 
 /* Sidebar Navigation */
@@ -108,6 +174,7 @@
     text-decoration: none;
     transition: all 0.2s ease;
     position: relative;
+    white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -135,11 +202,40 @@
     width: 20px;
     margin-right: 0.75rem;
     text-align: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link span {
+    transition: opacity 0.3s ease, width 0.3s ease;
 }
 
 .nav-link .badge {
     margin-left: auto;
     font-size: 0.7rem;
+}
+
+/* Tooltip for collapsed sidebar */
+.sidebar.collapsed .nav-link {
+    position: relative;
+}
+
+.sidebar.collapsed .nav-link:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-left: 0.5rem;
+    font-size: 0.875rem;
+    z-index: 1001;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
 }
 
 /* Sidebar Footer */
@@ -151,6 +247,24 @@
 .user-info {
     display: flex;
     align-items: center;
+    transition: all 0.3s ease;
+}
+
+.sidebar.collapsed .sidebar-footer {
+    padding: 1rem 0.5rem;
+}
+
+.sidebar.collapsed .user-info {
+    flex-direction: column;
+    text-align: center;
+}
+
+.sidebar.collapsed .user-details {
+    display: none;
+}
+
+.sidebar.collapsed .user-actions {
+    margin-top: 0.5rem;
 }
 
 .user-avatar {
@@ -188,6 +302,12 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* When sidebar is collapsed */
+.sidebar.collapsed ~ .main-dashboard {
+    margin-left: var(--sidebar-collapsed-width);
 }
 
 /* Topbar */
@@ -200,11 +320,44 @@
     justify-content: space-between;
     padding: 0 2rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
 }
 
 .topbar-left {
     display: flex;
     align-items: center;
+    gap: 1rem;
+}
+
+/* Desktop sidebar toggle button in topbar */
+.topbar-sidebar-toggle {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .topbar-sidebar-toggle {
+        display: block;
+    }
+}
+
+.topbar-sidebar-toggle:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.topbar-sidebar-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
 }
 
 .topbar-right {
@@ -226,6 +379,25 @@
     flex: 1;
     padding: 2rem;
     overflow-y: auto;
+    transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+/* Ensure sticky elements in content don't overlap topbar */
+.dashboard-content .sticky-top,
+.dashboard-content [class*="sticky"] {
+    z-index: 1 !important;
+}
+
+/* Add more padding when sidebar is collapsed for better use of space */
+.sidebar.collapsed ~ .main-dashboard .dashboard-content {
+    padding: 2rem 3rem;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar.collapsed ~ .main-dashboard .dashboard-content {
+        padding: 2rem;
+    }
 }
 
 /* Sidebar Overlay for Mobile */
@@ -380,4 +552,91 @@
 
 .stat-change i {
     margin-right: 0.25rem;
+}
+
+/* Smooth transitions for all interactive elements */
+.sidebar, .sidebar *, 
+.main-dashboard,
+.dashboard-content {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Improve scrollbar appearance */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Hide scrollbar when collapsed for cleaner look */
+.sidebar.collapsed::-webkit-scrollbar {
+    width: 0;
+}
+
+/* Animation for sidebar state indicator */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.nav-link span {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Ensure content doesn't jump during transitions */
+* {
+    box-sizing: border-box;
+}
+
+/* Accessibility: Focus visible styles */
+.sidebar-toggle:focus-visible,
+.nav-link:focus-visible,
+.topbar-sidebar-toggle:focus-visible {
+    outline: 2px solid var(--sidebar-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Print styles - always show full sidebar when printing */
+@media print {
+    .sidebar {
+        width: var(--sidebar-width) !important;
+    }
+    
+    .sidebar.collapsed {
+        width: var(--sidebar-width) !important;
+    }
+    
+    .sidebar.collapsed .sidebar-brand-text,
+    .sidebar.collapsed .nav-link span,
+    .sidebar.collapsed .nav-section-header,
+    .sidebar.collapsed .user-name,
+    .sidebar.collapsed .user-role {
+        opacity: 1 !important;
+        visibility: visible !important;
+        width: auto !important;
+    }
+    
+    .sidebar-toggle,
+    .topbar-sidebar-toggle {
+        display: none !important;
+    }
 }

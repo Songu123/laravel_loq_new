@@ -186,7 +186,7 @@
                             <!-- Question Header -->
                             <div class="d-flex justify-content-between align-items-start mb-3">
                                 <h5 class="mb-0">
-                                    <span class="badge bg-primary me-2">Câu {{ $index + 1 }}</span>
+                                    <span class="badge bg-gradient-primary me-2">Câu {{ $index + 1 }}</span>
                                     @if($question->is_required)
                                         <span class="badge bg-danger">Bắt buộc</span>
                                     @endif
@@ -320,16 +320,16 @@
                         <!-- Legend -->
                         <div class="small">
                             <div class="d-flex align-items-center mb-2">
-                                <div style="width: 20px; height: 20px; background: #4e73df; border-radius: 4px;" class="me-2"></div>
-                                <span>Đang xem</span>
+                                <div class="badge bg-gradient-primary" style="width: 20px; height: 20px;"></div>
+                                <span class="ms-2">Đang xem</span>
                             </div>
                             <div class="d-flex align-items-center mb-2">
-                                <div style="width: 20px; height: 20px; background: #1cc88a; border-radius: 4px;" class="me-2"></div>
-                                <span>Đã trả lời</span>
+                                <div class="badge bg-success" style="width: 20px; height: 20px;"></div>
+                                <span class="ms-2">Đã trả lời</span>
                             </div>
                             <div class="d-flex align-items-center mb-2">
-                                <div style="width: 20px; height: 20px; background: #f6c23e; border-radius: 4px;" class="me-2"></div>
-                                <span>Đánh dấu</span>
+                                <div class="badge bg-warning" style="width: 20px; height: 20px;"></div>
+                                <span class="ms-2">Đánh dấu</span>
                             </div>
                         </div>
                     </div>

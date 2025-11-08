@@ -16,8 +16,8 @@
     <div class="row mb-4">
         <div class="col-12">
             <div class="welcome-section">
-                <h1 class="h3 mb-2">Xin chào, {{ Auth::user()->name }}!</h1>
-                <p class="text-muted">Chào mừng bạn đến với hệ thống quản lý đề thi LOQ dành cho giáo viên</p>
+                <h1 class="h3 mb-2 text-light">Xin chào, {{ Auth::user()->name }}!</h1>
+                <p class="text-muted text-light">Chào mừng bạn đến với hệ thống quản lý đề thi LOQ dành cho giáo viên</p>
             </div>
         </div>
     </div>
@@ -325,46 +325,94 @@
 
 <style>
 .welcome-section {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     padding: 2rem;
-    border-radius: 10px;
+    border-radius: 16px;
     margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .card {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    border-radius: 16px;
+    border: none;
 }
 
 .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
 }
 
 .border-left-success {
-    border-left: 4px solid #10b981 !important;
+    border-left: 4px solid #4ade80 !important;
 }
 
 .border-left-info {
-    border-left: 4px solid #3b82f6 !important;
+    border-left: 4px solid #60a5fa !important;
 }
 
 .border-left-warning {
-    border-left: 4px solid #f59e0b !important;
+    border-left: 4px solid #fbbf24 !important;
 }
 
 .border-left-primary {
-    border-left: 4px solid #6366f1 !important;
+    border-left: 4px solid #667eea !important;
+}
+
+.text-success {
+    color: #4ade80 !important;
+}
+
+.text-info {
+    color: #60a5fa !important;
+}
+
+.text-warning {
+    color: #fbbf24 !important;
+}
+
+.text-primary {
+    color: #667eea !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%) !important;
+}
+
+.bg-info {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%) !important;
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+}
+
+.bg-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.bg-danger {
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%) !important;
+}
+
+.bg-secondary {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%) !important;
+}
+
+.card-header.bg-primary {
+    color: white;
 }
 
 .activity-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .activity-title {
@@ -379,23 +427,94 @@
 .btn-block {
     display: block;
     width: 100%;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+}
+
+.btn-info:hover {
+    box-shadow: 0 6px 16px rgba(96, 165, 250, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+}
+
+.btn-success:hover {
+    box-shadow: 0 6px 16px rgba(74, 222, 128, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+    color: white;
+}
+
+.btn-warning:hover {
+    box-shadow: 0 6px 16px rgba(251, 191, 36, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-outline-warning {
+    color: #f59e0b;
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-warning:hover {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: white;
+    border-color: transparent;
 }
 
 /* Category Card Styles */
 .category-card {
-    transition: all 0.3s ease;
-    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 16px;
 }
 
 .category-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
 }
 
 .category-icon {
     width: 60px;
     height: 60px;
-    border-radius: 12px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -408,17 +527,79 @@
 
 /* Table hover effects */
 .table-hover tbody tr {
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .table-hover tbody tr:hover {
-    background-color: rgba(13, 110, 253, 0.05);
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    transform: scale(1.01);
+}
+
+.table-light {
+    background: linear-gradient(135deg, #f8fafc 0%, #f3f4f6 100%);
 }
 
 /* Badge custom colors */
 .badge {
-    font-weight: 500;
-    padding: 0.375rem 0.75rem;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%) !important;
+}
+
+.badge.bg-info {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%) !important;
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+    color: white;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%) !important;
+}
+
+.badge.bg-secondary {
+    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%) !important;
+}
+
+/* Stats cards improvements */
+.card.border-left-success:hover {
+    border-left-color: #22c55e !important;
+}
+
+.card.border-left-info:hover {
+    border-left-color: #3b82f6 !important;
+}
+
+.card.border-left-warning:hover {
+    border-left-color: #f59e0b !important;
+}
+
+.card.border-left-primary:hover {
+    border-left-color: #764ba2 !important;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-header {
+    border-radius: 16px 16px 0 0 !important;
+}
+
+/* Icon improvements */
+.bi {
+    transition: transform 0.2s ease;
+}
+
+.btn:hover .bi {
+    transform: scale(1.1);
 }
 
 /* Responsive adjustments */
@@ -431,6 +612,34 @@
     .welcome-section h1 {
         font-size: 1.5rem;
     }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Additional gradient utilities */
+.gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-success {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+}
+
+.gradient-info {
+    background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+.gradient-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+/* Smooth transitions */
+* {
+    transition-property: background, color, border-color, box-shadow, transform;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 </style>
 @endsection
