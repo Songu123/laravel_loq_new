@@ -18,14 +18,14 @@
         <!-- Main Content -->
         <div class="col-lg-8 mb-4">
             <div class="card shadow-sm">
-                <div class="card-header bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-header bg-gradient-primary text-white">
                     <h3 class="mb-0">{{ $exam->title }}</h3>
                 </div>
 
                 <div class="card-body">
                     <!-- Category & Meta -->
                     <div class="d-flex align-items-center mb-4">
-                        <span class="badge" style="background-color: {{ $exam->category->color }}20; color: {{ $exam->category->color }}; font-size: 1rem; padding: 0.5rem 1rem;">
+                        <span class="badge bg-gradient-primary" style="font-size: 1rem; padding: 0.5rem 1rem;">
                             <i class="bi bi-folder"></i> {{ $exam->category->name }}
                         </span>
                         <span class="ms-3 text-muted">
@@ -178,16 +178,16 @@
         <div class="col-lg-4">
             <!-- Start Exam Card -->
             <div class="card shadow-sm mb-4 sticky-top" style="top: 1rem;">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header bg-gradient-primary text-white">
                     <h5 class="mb-0"><i class="bi bi-play-circle"></i> Bắt đầu làm bài</h5>
                 </div>
                 <div class="card-body">
                     @if($canTake)
                         <div class="text-center mb-3">
                             <div class="mb-3">
-                                <i class="bi bi-clock-history text-primary" style="font-size: 3rem;"></i>
+                                <i class="bi bi-clock-history text-blue-gradient" style="font-size: 3rem;"></i>
                             </div>
-                            <h4 class="text-primary">{{ $exam->duration_minutes }} phút</h4>
+                            <h4 class="text-blue-gradient">{{ $exam->duration_minutes }} phút</h4>
                             <p class="text-muted mb-0">Thời gian làm bài</p>
                         </div>
 
@@ -239,7 +239,7 @@
                     <div class="mb-3">
                         <small class="text-muted d-block mb-1">Người tạo</small>
                         <div class="d-flex align-items-center">
-                            <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2">
+                            <div class="avatar-sm bg-gradient-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2">
                                 {{ substr($exam->creator->name, 0, 1) }}
                             </div>
                             <strong>{{ $exam->creator->name }}</strong>

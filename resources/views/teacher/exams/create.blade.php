@@ -31,7 +31,7 @@
         <div class="row">
             <!-- Left Column - Exam Info -->
             <div class="col-lg-4">
-                <div class="card shadow-sm sticky-top" style="top: 20px;">
+                <div class="card shadow-sm sticky-top" style="top: 90px; z-index: 1;">
                     <div class="card-header bg-white py-3">
                         <h6 class="m-0 font-weight-bold">Thông tin đề thi</h6>
                     </div>

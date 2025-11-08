@@ -1,24 +1,37 @@
-from transformers import AutoTokenizer, AutoModelForTokenClassification
-from transformers import pipeline
 import re
 from typing import List, Dict
+
+# Optional transformers - only needed for advanced NLP features
+try:
+    from transformers import AutoTokenizer, AutoModelForTokenClassification
+    from transformers import pipeline
+    TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    TRANSFORMERS_AVAILABLE = False
+    print("Warning: transformers library not available. Using basic NLP processing.")
 
 class NLPProcessor:
     def __init__(self):
         """
         Initialize NLP model
-        Sử dụng PhoBERT cho tiếng Việt hoặc BERT cho tiếng Anh
+        Sử dụng PhoBERT cho tiếng Việt hoặc BERT cho tiếng Anh (nếu có transformers)
+        Nếu không có transformers, sử dụng regex-based processing
         """
-        try:
-            # PhoBERT for Vietnamese
-            self.tokenizer = AutoTokenizer.from_pretrained("vinai/phobert-base")
-            # Hoặc dùng model đơn giản hơn cho demo
-            # self.model = AutoModelForTokenClassification.from_pretrained("vinai/phobert-base")
-            
-            print("NLP Model loaded successfully")
-        except Exception as e:
-            print(f"Warning: Could not load NLP model: {e}")
-            self.tokenizer = None
+        self.tokenizer = None
+        
+        if TRANSFORMERS_AVAILABLE:
+            try:
+                # PhoBERT for Vietnamese
+                self.tokenizer = AutoTokenizer.from_pretrained("vinai/phobert-base")
+                # Hoặc dùng model đơn giản hơn cho demo
+                # self.model = AutoModelForTokenClassification.from_pretrained("vinai/phobert-base")
+                
+                print("NLP Model loaded successfully")
+            except Exception as e:
+                print(f"Warning: Could not load NLP model: {e}")
+                self.tokenizer = None
+        else:
+            print("Using basic regex-based NLP processing (transformers not installed)")
     
     def process_text(self, text_data: Dict) -> Dict:
         """

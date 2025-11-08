@@ -15,7 +15,7 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center gap-3">
                 <span>Thông báo của bạn</span>
-                <span class="badge bg-primary">Chưa đọc: {{ $unreadCount }}</span>
+                <span class="badge bg-gradient-primary">Chưa đọc: {{ $unreadCount }}</span>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="{{ route('student.notifications', ['unread' => 1]) }}" class="btn btn-outline-primary btn-sm {{ $onlyUnread ? 'active' : '' }}">

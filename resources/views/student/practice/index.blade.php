@@ -21,8 +21,8 @@
 
 .practice-card:hover {
     transform: translateY(-5px);
-    border-color: #0d6efd;
-    box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.2);
+    border-color: var(--student-primary, #667eea);
+    box-shadow: 0 0.5rem 1rem rgba(102, 126, 234, 0.2);
 }
 
 .chart-container {
@@ -59,8 +59,8 @@
 }
 
 .progress-day.active {
-    background: #e7f1ff;
-    border: 2px solid #0d6efd;
+    background: rgba(102, 126, 234, 0.1);
+    border: 2px solid var(--student-primary, #667eea);
 }
 
 .stat-number {
@@ -82,7 +82,7 @@
     <!-- Page Header -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card border-0 shadow-sm" style="background: #0d6efd;">
+            <div class="card border-0 shadow-sm bg-gradient-primary">
                 <div class="card-body p-4 text-white">
                     <h2 class="mb-2"><i class="bi bi-trophy-fill me-2"></i>Luyện tập & Cải thiện</h2>
                     <p class="mb-0" style="opacity: 0.9;">
@@ -162,7 +162,7 @@
                     <p class="text-muted small mb-3">
                         Chọn chủ đề bạn muốn luyện tập
                     </p>
-                    <span class="badge bg-primary">{{ $categoryPerformance->count() }} chủ đề</span>
+                    <span class="badge bg-gradient-primary">{{ $categoryPerformance->count() }} chủ đề</span>
                 </div>
             </div>
         </div>
@@ -380,7 +380,7 @@
 <div class="modal fade" id="practiceModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
+            <div class="modal-header bg-gradient-primary text-white">
                 <h5 class="modal-title"><i class="bi bi-play-circle me-2"></i>Bắt đầu luyện tập</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>

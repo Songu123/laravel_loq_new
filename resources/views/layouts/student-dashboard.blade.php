@@ -12,6 +12,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Custom Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Unified Theme Colors (LOAD FIRST) -->
+    <link href="{{ asset('css/theme-colors.css') }}" rel="stylesheet">
+    <!-- Student Theme CSS -->
+    <link href="{{ asset('css/student-theme.css') }}" rel="stylesheet">
     <!-- Global Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     
@@ -27,8 +31,6 @@
         
         /* Top Navbar */
         .top-navbar {
-            background: #0d6efd;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             position: fixed;
             top: 0;
             left: 0;
@@ -97,7 +99,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #0a58ca;
             color: white;
             font-weight: 600;
             font-size: 1.1rem;
@@ -142,12 +143,12 @@
         }
         
         .breadcrumb-item a {
-            color: #0d6efd;
+            color: var(--student-primary, #667eea);
             text-decoration: none;
         }
         
         .breadcrumb-item a:hover {
-            color: #0a58ca;
+            color: var(--student-primary-dark, #764ba2);
             text-decoration: underline;
         }
         
@@ -169,10 +170,10 @@
         
         .card-header {
             background-color: #fff;
-            border-bottom: 2px solid #0d6efd;
+            border-bottom: 2px solid var(--student-primary, #667eea);
             padding: 1rem 1.25rem;
             font-weight: 600;
-            color: #0d6efd;
+            color: var(--student-primary, #667eea);
         }
         
         /* Stats Cards */
@@ -197,8 +198,8 @@
         }
         
         .stat-icon.primary {
-            background-color: #e7f1ff;
-            color: #0d6efd;
+            background-color: rgba(102, 126, 234, 0.1);
+            color: var(--student-primary, #667eea);
         }
         
         .stat-icon.success {
@@ -223,16 +224,6 @@
             padding: 0.5rem 1rem;
         }
         
-        .btn-primary {
-            background-color: #0d6efd;
-            border-color: #0d6efd;
-        }
-        
-        .btn-primary:hover {
-            background-color: #0a58ca;
-            border-color: #0a58ca;
-        }
-        
         /* Badge */
         .badge {
             padding: 0.35rem 0.65rem;
@@ -255,7 +246,7 @@
         
         .dropdown-item:hover {
             background-color: #f8f9fc;
-            color: #0d6efd;
+            color: var(--student-primary, #667eea);
         }
         
         .dropdown-item i {
@@ -318,14 +309,14 @@
             
             .mobile-nav .nav-link:hover {
                 background-color: #f8f9fc;
-                border-left-color: #0d6efd;
-                color: #0d6efd;
+                border-left-color: var(--student-primary, #667eea);
+                color: var(--student-primary, #667eea);
             }
             
             .mobile-nav .nav-link.active {
-                background-color: #e7f1ff;
-                border-left-color: #0d6efd;
-                color: #0d6efd;
+                background-color: rgba(102, 126, 234, 0.1);
+                border-left-color: var(--student-primary, #667eea);
+                color: var(--student-primary, #667eea);
                 font-weight: 600;
             }
             

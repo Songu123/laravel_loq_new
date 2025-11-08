@@ -21,8 +21,8 @@
             <div class="welcome-card">
                 <div class="row align-items-center">
                     <div class="col-md-8">
-                        <h1 class="welcome-title">Xin chào, {{ Auth::user()->name }}!</h1>
-                        <p class="welcome-text">Chào mừng bạn quay trở lại với hệ thống quản lý LOQ. Hôm nay là {{ now()->format('l, d/m/Y') }}</p>
+                        <h1 class="welcome-title text-light">Xin chào, {{ Auth::user()->name }}!</h1>
+                        <p class="welcome-text text-light">Chào mừng bạn quay trở lại với hệ thống quản lý LOQ. Hôm nay là {{ now()->format('l, d/m/Y') }}</p>
                         <div class="quick-stats">
                             <span class="stat-badge bg-primary">
                                 <i class="bi bi-people me-1"></i>

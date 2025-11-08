@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar Toggle Demo - LOQ System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --sidebar-collapsed-width: 70px;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #cbd5e1;
+            --sidebar-accent: #4f46e5;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .demo-wrapper {
+            display: flex;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .demo-sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            position: fixed;
+            height: 100vh;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+            z-index: 1000;
+        }
+
+        .demo-sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .sidebar-brand i {
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+            color: var(--sidebar-accent);
+        }
+
+        .demo-sidebar.collapsed .sidebar-brand i {
+            margin-right: 0;
+        }
+
+        .sidebar-brand-text {
+            transition: opacity 0.3s ease;
+        }
+
+        .demo-sidebar.collapsed .sidebar-brand-text {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--sidebar-text);
+            font-size: 1.25rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-section {
+            padding: 1rem 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .nav-link i {
+            width: 20px;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .demo-sidebar.collapsed .nav-link {
+            justify-content: center;
+            padding: 0.75rem 0;
+        }
+
+        .demo-sidebar.collapsed .nav-link i {
+            margin-right: 0;
+        }
+
+        .nav-link span {
+            transition: opacity 0.3s ease;
+        }
+
+        .demo-sidebar.collapsed .nav-link span {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        /* Tooltip */
+        .demo-sidebar.collapsed .nav-link:hover::after {
+            content: attr(data-label);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            margin-left: 0.5rem;
+            font-size: 0.875rem;
+            z-index: 1001;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem;
+        }
+
+        .demo-sidebar.collapsed ~ .demo-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        .demo-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .demo-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-demo {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            background: #4f46e5;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+
+        .topbar-toggle {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .topbar-toggle:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-wrapper">
+        <!-- Sidebar -->
+        <aside class="demo-sidebar" id="demoSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <span class="sidebar-brand-text">LOQ Demo</span>
+                </div>
+                <button class="toggle-btn" id="sidebarToggle">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            </div>
+
+            <nav class="nav-section">
+                <a href="#" class="nav-link" data-label="Dashboard">
+                    <i class="bi bi-house-door"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-label="Đề thi">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Đề thi</span>
+                </a>
+                <a href="#" class="nav-link" data-label="Lớp học">
+                    <i class="bi bi-people"></i>
+                    <span>Lớp học</span>
+                </a>
+                <a href="#" class="nav-link" data-label="Thống kê">
+                    <i class="bi bi-graph-up"></i>
+                    <span>Thống kê</span>
+                </a>
+                <a href="#" class="nav-link" data-label="Báo cáo">
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Báo cáo</span>
+                </a>
+                <a href="#" class="nav-link" data-label="Cài đặt">
+                    <i class="bi bi-gear"></i>
+                    <span>Cài đặt</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Content -->
+        <main class="demo-content">
+            <div class="demo-header">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h1 class="mb-2">
+                            <i class="bi bi-layout-sidebar text-primary"></i>
+                            Sidebar Toggle Demo
+                            <span class="badge-demo">NEW</span>
+                        </h1>
+                        <p class="text-muted mb-0">
+                            Click vào nút toggle để xem sidebar thu gọn/mở rộng
+                        </p>
+                    </div>
+                    <button class="topbar-toggle" id="topbarToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="demo-card">
+                        <h3><i class="bi bi-info-circle text-info"></i> Hướng dẫn</h3>
+                        <ul>
+                            <li>Click vào icon <strong>chevron (« »)</strong> trong sidebar để toggle</li>
+                            <li>Click vào icon <strong>list (☰)</strong> ở góc trên để toggle</li>
+                            <li>Nhấn <kbd>Ctrl</kbd> + <kbd>B</kbd> để toggle bằng phím tắt</li>
+                            <li>Di chuột vào icon menu khi sidebar collapsed để xem tooltip</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="demo-card">
+                        <h3><i class="bi bi-lightning text-warning"></i> Tính năng</h3>
+                        <ul>
+                            <li>✅ Smooth animation với cubic-bezier</li>
+                            <li>✅ LocalStorage lưu trạng thái</li>
+                            <li>✅ Tooltip hiển thị tên menu</li>
+                            <li>✅ Content tự động điều chỉnh</li>
+                            <li>✅ Responsive cho mobile</li>
+                            <li>✅ Keyboard shortcut support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-card">
+                <h3><i class="bi bi-palette text-success"></i> CSS Variables</h3>
+                <pre class="bg-light p-3 rounded"><code>:root {
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 70px;
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #cbd5e1;
+    --sidebar-accent: #4f46e5;
+}</code></pre>
+            </div>
+
+            <div class="demo-card">
+                <h3><i class="bi bi-code-slash text-primary"></i> JavaScript</h3>
+                <div class="bg-light p-3 rounded">
+                    <p><strong>Current State:</strong></p>
+                    <p>Sidebar is: <strong id="stateDisplay">Expanded</strong></p>
+                    <p>Width: <strong id="widthDisplay">280px</strong></p>
+                    <p>LocalStorage: <strong id="storageDisplay">false</strong></p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('demoSidebar');
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const topbarToggle = document.getElementById('topbarToggle');
+        const toggleIcon = toggleBtn.querySelector('i');
+        const stateDisplay = document.getElementById('stateDisplay');
+        const widthDisplay = document.getElementById('widthDisplay');
+        const storageDisplay = document.getElementById('storageDisplay');
+
+        // Load saved state
+        const savedState = localStorage.getItem('demoSidebarCollapsed') === 'true';
+        if (savedState) {
+            sidebar.classList.add('collapsed');
+            updateDisplay(true);
+        }
+
+        function toggleSidebar() {
+            const isCollapsed = sidebar.classList.toggle('collapsed');
+            localStorage.setItem('demoSidebarCollapsed', isCollapsed);
+            updateDisplay(isCollapsed);
+        }
+
+        function updateDisplay(isCollapsed) {
+            toggleIcon.className = isCollapsed ? 'bi bi-chevron-right' : 'bi bi-chevron-left';
+            stateDisplay.textContent = isCollapsed ? 'Collapsed' : 'Expanded';
+            stateDisplay.className = isCollapsed ? 'text-warning' : 'text-success';
+            widthDisplay.textContent = isCollapsed ? '70px' : '280px';
+            storageDisplay.textContent = localStorage.getItem('demoSidebarCollapsed') || 'false';
+        }
+
+        toggleBtn.addEventListener('click', toggleSidebar);
+        topbarToggle.addEventListener('click', toggleSidebar);
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
+                e.preventDefault();
+                toggleSidebar();
+            }
+        });
+
+        // Update display on load
+        updateDisplay(savedState);
+    </script>
+</body>
+</html>

@@ -20,12 +20,12 @@
 }
 
 .score-card {
-    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    background: linear-gradient(135deg, var(--student-primary, #667eea) 0%, var(--student-primary-dark, #764ba2) 100%);
     color: white;
     border-radius: 1rem;
     padding: 2rem;
     text-align: center;
-    box-shadow: 0 1rem 3rem rgba(13, 110, 253, 0.3);
+    box-shadow: 0 1rem 3rem rgba(102, 126, 234, 0.3);
 }
 
 .score-number {
@@ -304,7 +304,7 @@
     <!-- Summary -->
     <div class="row mt-4">
         <div class="col-12">
-            <div class="card border-0 shadow-sm" style="background: #f8f9fc;">
+            <div class="card border-0 shadow-sm bg-light">
                 <div class="card-body text-center p-4">
                     <h5 class="mb-3">
                         <i class="bi bi-star-fill text-warning me-2"></i>

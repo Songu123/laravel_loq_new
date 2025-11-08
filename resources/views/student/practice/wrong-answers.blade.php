@@ -60,7 +60,7 @@
     <!-- Page Header -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card border-0 shadow-sm" style="background: #dc3545;">
+            <div class="card border-0 shadow-sm bg-danger">
                 <div class="card-body p-4 text-white">
                     <h2 class="mb-2">
                         <i class="bi bi-x-circle-fill me-2"></i>Câu trả lời sai
@@ -299,8 +299,8 @@
 <div class="modal fade" id="practiceModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title"><i class="bi bi-play-circle me-2"></i>Luyện tập câu sai</h5>
+            <div class="modal-header bg-gradient-primary text-white">
+                <h5 class="modal-title"><i class="bi bi-play-circle me-2"></i>Bắt đầu luyện tập</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <form action="{{ route('student.practice.start') }}" method="GET">

@@ -129,11 +129,11 @@
                             $isCorrect = $answer->is_correct;
                         @endphp
                         
-                        <div class="question-result mb-4 p-3 border rounded {{ $isCorrect ? 'border-success bg-success bg-opacity-10' : 'border-danger bg-danger bg-opacity-10' }}">
+                        <div class="question-result mb-4 p-3 border rounded {{ $isCorrect ? 'border-success bg-opacity-10' : 'border-danger bg-opacity-10' }}">
                             <!-- Question Header -->
                             <div class="d-flex justify-content-between align-items-start mb-3">
                                 <h6 class="mb-0">
-                                    <span class="badge bg-primary me-2">Câu {{ $index + 1 }}</span>
+                                    <span class="badge bg-gradient-primary me-2">Câu {{ $index + 1 }}</span>
                                     <span class="badge bg-{{ $isCorrect ? 'success' : 'danger' }}">
                                         <i class="bi bi-{{ $isCorrect ? 'check-circle' : 'x-circle' }}"></i>
                                         {{ $isCorrect ? 'Đúng' : 'Sai' }}
@@ -222,41 +222,87 @@
         <!-- Sidebar -->
         <div class="col-lg-4">
             <!-- Score Card -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-white">
-                    <h6 class="mb-0"><i class="bi bi-trophy"></i> Điểm số</h6>
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h6 class="mb-0"><i class="bi bi-trophy-fill me-2"></i> Điểm số của bạn</h6>
                 </div>
-                <div class="card-body text-center">
-                    <div class="mb-3">
-                        <div class="progress" style="height: 150px; border-radius: 75px;">
-                            <div class="progress-bar bg-{{ $attempt->percentage >= 80 ? 'success' : ($attempt->percentage >= 50 ? 'warning' : 'danger') }}" 
-                                 style="width: {{ $attempt->percentage }}%; writing-mode: vertical-lr; text-orientation: upright;">
-                                <div class="p-3">
-                                    <h2 class="mb-0">{{ number_format($attempt->percentage, 1) }}%</h2>
-                                </div>
-                            </div>
+                <div class="card-body text-center p-4">
+                    <!-- Circular Progress -->
+                    <div class="position-relative d-inline-flex mb-3">
+                        <svg class="circular-progress" width="200" height="200" viewBox="0 0 200 200">
+                            <!-- Background Circle -->
+                            <circle cx="100" cy="100" r="85" fill="none" stroke="#f1f5f9" stroke-width="12"/>
+                            
+                            <!-- Progress Circle -->
+                            <circle cx="100" cy="100" r="85" fill="none" 
+                                    stroke="url(#gradient-{{ $attempt->percentage >= 80 ? 'success' : ($attempt->percentage >= 50 ? 'warning' : 'danger') }})" 
+                                    stroke-width="12"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="534.07"
+                                    stroke-dashoffset="{{ 534.07 - (534.07 * $attempt->percentage / 100) }}"
+                                    transform="rotate(-90 100 100)"
+                                    class="progress-circle-animate"/>
+                            
+                            <!-- Gradient Definitions -->
+                            <defs>
+                                <linearGradient id="gradient-success" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#4ade80;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#22c55e;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="gradient-warning" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="gradient-danger" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f87171;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        
+                        <!-- Center Text -->
+                        <div class="position-absolute top-50 start-50 translate-middle text-center">
+                            <div class="display-4 fw-bold text-gradient-{{ $attempt->percentage >= 80 ? 'success' : ($attempt->percentage >= 50 ? 'warning' : 'danger') }} score-counter" data-target="{{ $attempt->percentage }}">0</div>
+                            <small class="text-muted">Phần trăm</small>
                         </div>
                     </div>
                     
-                    <h4 class="mb-2">{{ $attempt->score }}/{{ $attempt->exam->total_marks }}</h4>
-                    <p class="text-muted mb-0">Tổng điểm</p>
+                    <div class="score-details mt-4 p-3 rounded" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);">
+                        <h4 class="mb-1 text-gradient">{{ $attempt->score }}<small class="text-muted">/{{ $attempt->exam->total_marks }}</small></h4>
+                        <p class="text-muted mb-0 small">Tổng điểm đạt được</p>
+                    </div>
                 </div>
             </div>
 
             <!-- Stats -->
-            <div class="card shadow-sm mb-4">
-                <div class="card-header bg-white">
-                    <h6 class="mb-0"><i class="bi bi-bar-chart"></i> Thống kê</h6>
+            <div class="card shadow-sm mb-4 border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h6 class="mb-0"><i class="bi bi-bar-chart-fill me-2 text-gradient"></i> Thống kê chi tiết</h6>
                 </div>
-                <div class="card-body">
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between mb-1">
-                            <small class="text-muted">Độ chính xác</small>
-                            <small class="fw-bold">{{ number_format($attempt->percentage, 1) }}%</small>
+                <div class="card-body p-4">
+                    <!-- Accuracy Progress -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box bg-gradient-{{ $attempt->percentage >= 80 ? 'success' : ($attempt->percentage >= 50 ? 'warning' : 'danger') }} me-2" style="width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-bullseye text-white"></i>
+                                </div>
+                                <span class="text-muted fw-semibold">Độ chính xác</span>
+                            </div>
+                            <span class="fw-bold text-gradient-{{ $attempt->percentage >= 80 ? 'success' : ($attempt->percentage >= 50 ? 'warning' : 'danger') }}">{{ number_format($attempt->percentage, 1) }}%</span>
                         </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar bg-{{ $attempt->percentage >= 80 ? 'success' : ($attempt->percentage >= 50 ? 'warning' : 'danger') }}" 
-                                 style="width: {{ $attempt->percentage }}%"></div>
+                        <div class="progress" style="height: 12px; border-radius: 10px; background: #f1f5f9;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 style="width: {{ $attempt->percentage }}%; 
+                                        background: linear-gradient(135deg, 
+                                        {{ $attempt->percentage >= 80 ? '#4ade80 0%, #22c55e 100%' : ($attempt->percentage >= 50 ? '#fbbf24 0%, #f59e0b 100%' : '#f87171 0%, #ef4444 100%') }});
+                                        border-radius: 10px;
+                                        box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <small class="text-muted">0%</small>
+                            <small class="text-muted">100%</small>
                         </div>
                     </div>
 
@@ -482,6 +528,79 @@ button:not(.collapsed) .toggle-icon {
 .answer-option-review {
     transition: all 0.3s;
 }
+
+/* ========== CIRCULAR PROGRESS STYLES ========== */
+.circular-progress {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+.progress-circle-animate {
+    transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.score-counter {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.icon-box {
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.icon-box:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Gradient Text Classes */
+.text-gradient-success {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.text-gradient-warning {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.text-gradient-danger {
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Progress Bar Animation */
+@keyframes progressAnimation {
+    from {
+        width: 0;
+    }
+}
+
+.progress-bar {
+    animation: progressAnimation 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Score Details Box */
+.score-details {
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: all 0.3s ease;
+}
+
+.score-details:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
 </style>
 
 <script>
@@ -499,7 +618,62 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 500);
     }, 2000);
     @endif
+    
+    // Animate circular progress
+    animateCircularProgress();
+    
+    // Animate score counter
+    animateCounter();
+    
+    // Animate progress bars
+    animateProgressBars();
 });
+
+// Circular Progress Animation
+function animateCircularProgress() {
+    const circle = document.querySelector('.progress-circle-animate');
+    if (circle) {
+        const targetDashoffset = circle.getAttribute('stroke-dashoffset');
+        circle.style.strokeDashoffset = '534.07'; // Start from 0%
+        
+        setTimeout(() => {
+            circle.style.strokeDashoffset = targetDashoffset;
+        }, 100);
+    }
+}
+
+// Counter Animation
+function animateCounter() {
+    const counter = document.querySelector('.score-counter');
+    if (!counter) return;
+    
+    const target = parseFloat(counter.getAttribute('data-target'));
+    const duration = 2000; // 2 seconds
+    const increment = target / (duration / 16); // 60fps
+    let current = 0;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            counter.textContent = target.toFixed(1) + '%';
+            clearInterval(timer);
+        } else {
+            counter.textContent = current.toFixed(1) + '%';
+        }
+    }, 16);
+}
+
+// Progress Bar Animation
+function animateProgressBars() {
+    const progressBars = document.querySelectorAll('.progress-bar');
+    progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 100);
+    });
+}
 
 // Toggle explanation icon
 function toggleExplanationIcon(button) {
