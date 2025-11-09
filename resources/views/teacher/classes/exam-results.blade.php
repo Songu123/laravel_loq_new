@@ -255,7 +255,6 @@
 }
 </style>
 
-@push('scripts')
 <script>
 function showViolations(attemptId) {
     const modal = new bootstrap.Modal(document.getElementById('violationsModal'));
@@ -274,12 +273,29 @@ function showViolations(attemptId) {
     // Load violations data
     fetch(`/api/teacher/attempts/${attemptId}/violations`)
         .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
+            console.log('Response status:', response.status);
+            console.log('Response headers:', response.headers);
+            
+            // Check if response is JSON
+            const contentType = response.headers.get('content-type');
+            if (!contentType || !contentType.includes('application/json')) {
+                // Response is not JSON, probably HTML error page
+                return response.text().then(text => {
+                    console.error('Response is not JSON:', text.substring(0, 500));
+                    throw new Error('Server returned HTML instead of JSON. Check console for details.');
+                });
             }
+            
+            if (!response.ok) {
+                return response.json().then(err => {
+                    throw new Error(err.message || 'Network response was not ok');
+                });
+            }
+            
             return response.json();
         })
         .then(data => {
+            console.log('Violations data:', data);
             let html = '';
             
             if (data.violations && data.violations.length > 0) {
@@ -338,17 +354,19 @@ function showViolations(attemptId) {
             document.getElementById('violationsContent').innerHTML = html;
         })
         .catch(error => {
-            console.error('Error:', error);
+            console.error('Error loading violations:', error);
             document.getElementById('violationsContent').innerHTML = `
                 <div class="alert alert-danger">
-                    <i class="bi bi-exclamation-triangle me-2"></i>
-                    Không thể tải dữ liệu vi phạm. Vui lòng thử lại.
-                    <br><small class="text-muted">Error: ${error.message}</small>
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <strong>Không thể tải dữ liệu vi phạm.</strong>
+                    <p class="mb-0 mt-2">${error.message}</p>
+                    <small class="text-muted d-block mt-2">
+                        Vui lòng kiểm tra Console (F12) để xem chi tiết lỗi.
+                    </small>
                 </div>
             `;
         });
 }
 </script>
-@endpush
 @endsection
 

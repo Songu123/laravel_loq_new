@@ -2,12 +2,16 @@
 
 :root {
     /* Primary Colors - Solid Blue */
-    --primary-color: #0d6efd;
-    --primary-dark: #0a58ca;
-    --primary-light: #3d8bfd;
-    --secondary-color: #6c757d;
-    --secondary-dark: #5c636a;
-    --secondary-light: #adb5bd;
+    /* Primary Gradient Colors */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-gradient-hover: linear-gradient(135deg, #5568d3 0%, #66358c 100%);
+    --primary-color: #667eea;
+    --primary-dark: #5568d3;
+    --primary-light: #8b9eff;
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --secondary-color: #f093fb;
+    --secondary-dark: #e05a8d;
+    --secondary-light: #fbb4dc;
     
     /* Semantic Colors */
     --success-color: #198754;
@@ -142,7 +146,7 @@ body {
 }
 
 .btn-primary {
-    /* background: var(--primary-color); */
+    background: var(--primary-color);
     border: none;
     color: white;
 }

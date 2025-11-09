@@ -9,6 +9,22 @@
     --auth-card-bg: #ffffff;
 }
 
+/* Student Theme - Purple Gradient */
+[data-role="student"] {
+    --auth-primary: #667eea;
+    --auth-primary-dark: #5568d3;
+    --auth-gradient-start: #667eea;
+    --auth-gradient-end: #764ba2;
+}
+
+/* Teacher Theme - Orange Gradient */
+[data-role="teacher"] {
+    --auth-primary: #f59e0b;
+    --auth-primary-dark: #d97706;
+    --auth-gradient-start: #f59e0b;
+    --auth-gradient-end: #ea580c;
+}
+
 /* Auth Container */
 .auth-container {
     position: relative;
@@ -25,6 +41,18 @@
     background: linear-gradient(135deg, rgba(13, 110, 253, 0.95) 0%, rgba(108, 117, 125, 0.95) 100%),
                 url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=1920&h=1080&fit=crop') center/cover;
     z-index: 1;
+}
+
+/* Student Theme Background */
+[data-role="student"] .auth-background {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1920&h=1080&fit=crop') center/cover;
+}
+
+/* Teacher Theme Background */
+[data-role="teacher"] .auth-background {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.95) 0%, rgba(234, 88, 12, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1920&h=1080&fit=crop') center/cover;
 }
 
 .auth-shapes {
@@ -213,7 +241,7 @@
 }
 
 .auth-form-container .btn-primary {
-    background: var(--auth-primary);
+    background: linear-gradient(135deg, var(--auth-gradient-start, var(--auth-primary)) 0%, var(--auth-gradient-end, var(--auth-primary-dark)) 100%);
     border: none;
     border-radius: 12px;
     padding: 0.875rem 1.5rem;
@@ -221,12 +249,35 @@
     font-size: 1rem;
     transition: all 0.3s ease;
     width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-form-container .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--auth-gradient-end, var(--auth-primary-dark)) 0%, var(--auth-gradient-start, var(--auth-primary)) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.auth-form-container .btn-primary:hover::before {
+    opacity: 1;
 }
 
 .auth-form-container .btn-primary:hover {
-    background: var(--auth-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(13, 110, 253, 0.3);
+    box-shadow: 0 10px 25px rgba(var(--auth-primary), 0.3);
+}
+
+.auth-form-container .btn-primary i,
+.auth-form-container .btn-primary span {
+    position: relative;
+    z-index: 1;
 }
 
 .form-error {

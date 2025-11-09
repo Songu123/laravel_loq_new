@@ -142,6 +142,7 @@
 <div class="exam-taking-container">
     <form id="examForm" action="{{ route('student.exams.submit', $exam) }}" method="POST">
         @csrf
+        <input type="hidden" name="attempt_id" value="{{ $attempt->id }}">
         <input type="hidden" name="time_spent" id="timeSpent" value="0">
 
         <div class="row">

@@ -19,6 +19,12 @@ class StudentMiddleware
             return redirect()->route('login.student');
         }
 
+        // // Kiểm tra email verification và trạng thái kích hoạt tài khoản
+        // if (!auth()->user()->hasVerifiedEmail()) {
+        //     return redirect()->route('verification.notice')
+        //         ->with('error', 'Vui lòng xác thực email trước khi tiếp tục.');
+        // }
+
         if (!auth()->user()->isStudent()) {
             abort(403, 'Chỉ học sinh mới có thể truy cập trang này.');
         }

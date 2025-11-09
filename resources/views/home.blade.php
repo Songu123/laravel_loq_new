@@ -7,7 +7,7 @@
     /* Hero Banner with Image */
     .hero-banner {
         position: relative;
-        background: linear-gradient(135deg, rgba(13, 110, 253, 0.9) 0%, rgba(108, 117, 125, 0.9) 100%),
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%),
                     url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1920&h=600&fit=crop') center/cover;
         color: white;
         padding: 5rem 0;
@@ -132,40 +132,66 @@
     
     .stats-card {
         background: white;
-        border-radius: 12px;
-        padding: 1.5rem;
+        border-radius: 16px;
+        padding: 2rem 1.5rem;
         text-align: center;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        transition: all 0.3s;
+        border: 1px solid #f0f0f0;
     }
     
     .stats-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
+        border-color: rgba(102, 126, 234, 0.2);
     }
     
     .stats-icon {
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1rem;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    }
+    
+    .stats-card:nth-child(1) .stats-icon {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        color: #667eea;
+    }
+    
+    .stats-card:nth-child(2) .stats-icon {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+        color: #10b981;
+    }
+    
+    .stats-card:nth-child(3) .stats-icon {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(234, 88, 12, 0.1) 100%);
+        color: #f59e0b;
     }
     
     .exam-card {
         border: none;
-        border-radius: 16px;
+        border-radius: 20px;
         overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         transition: all 0.3s;
         height: 100%;
+        background: white;
     }
     
     .exam-card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 16px 32px rgba(102, 126, 234, 0.2);
     }
     
     .exam-header {
-        background: #f8f9fa;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
         padding: 1.5rem;
-        border-bottom: 2px solid #e9ecef;
+        border-bottom: 1px solid #e9ecef;
     }
     
     .exam-badge {
@@ -201,20 +227,43 @@
     }
     
     .cta-button {
-        background: #0d6efd;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         border: none;
         color: white;
         padding: 0.75rem 2rem;
-        border-radius: 10px;
+        border-radius: 12px;
         font-weight: 600;
         transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    
+    .cta-button:hover::before {
+        opacity: 1;
     }
     
     .cta-button:hover {
-        background: #0a58ca;
         transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(13, 110, 253, 0.3);
+        box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
         color: white;
+    }
+    
+    .cta-button i,
+    .cta-button span {
+        position: relative;
+        z-index: 1;
     }
     
     .login-required-overlay {
@@ -253,15 +302,42 @@
                     
                     @guest
                         <div class="d-flex gap-3 flex-wrap">
-                            <a href="{{ route('login') }}" class="btn btn-light btn-lg px-4">
+                            <a href="{{ route('login') }}" class="btn btn-light btn-lg px-5 btn-hero">
                                 <i class="bi bi-box-arrow-in-right me-2"></i>
                                 Đăng nhập ngay
                             </a>
-                            <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg px-4">
+                            <a href="{{ route('register') }}" class="btn btn-outline-light btn-lg px-5 btn-hero-outline">
                                 <i class="bi bi-person-plus me-2"></i>
                                 Đăng ký miễn phí
                             </a>
                         </div>
+                        
+                        <style>
+                            .btn-hero {
+                                border-radius: 50px;
+                                font-weight: 600;
+                                transition: all 0.3s;
+                                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                            }
+                            
+                            .btn-hero:hover {
+                                transform: translateY(-3px);
+                                box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+                            }
+                            
+                            .btn-hero-outline {
+                                border-radius: 50px;
+                                font-weight: 600;
+                                border: 2px solid white;
+                                transition: all 0.3s;
+                            }
+                            
+                            .btn-hero-outline:hover {
+                                background: white;
+                                color: #667eea !important;
+                                transform: translateY(-3px);
+                            }
+                        </style>
                     @else
                         <div class="d-flex gap-3 flex-wrap align-items-center">
                             @if(Auth::user()->isStudent())
@@ -584,7 +660,7 @@
                             
                             @auth
                                 @if(Auth::user()->isStudent())
-                                    <a href="{{ route('student.exams.show', $exam) }}" class="btn btn-primary w-100">
+                                    <a href="{{ route('student.exams.show', $exam) }}" class="btn btn-gradient w-100">
                                         <i class="bi bi-play-circle me-2"></i>Vào thi
                                     </a>
                                 @else
@@ -593,10 +669,52 @@
                                     </button>
                                 @endif
                             @else
-                                <button class="btn btn-primary w-100" onclick="showLoginPrompt()">
+                                <button class="btn btn-gradient w-100" onclick="showLoginPrompt()">
                                     <i class="bi bi-lock me-2"></i>Đăng nhập để thi
                                 </button>
                             @endguest
+                            
+                            <style>
+                                .btn-gradient {
+                                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                    border: none;
+                                    color: white;
+                                    font-weight: 600;
+                                    padding: 0.625rem 1.25rem;
+                                    border-radius: 12px;
+                                    transition: all 0.3s;
+                                    position: relative;
+                                    overflow: hidden;
+                                }
+                                
+                                .btn-gradient::before {
+                                    content: '';
+                                    position: absolute;
+                                    top: 0;
+                                    left: 0;
+                                    right: 0;
+                                    bottom: 0;
+                                    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+                                    opacity: 0;
+                                    transition: opacity 0.3s;
+                                }
+                                
+                                .btn-gradient:hover::before {
+                                    opacity: 1;
+                                }
+                                
+                                .btn-gradient:hover {
+                                    transform: translateY(-2px);
+                                    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+                                    color: white;
+                                }
+                                
+                                .btn-gradient i,
+                                .btn-gradient span {
+                                    position: relative;
+                                    z-index: 1;
+                                }
+                            </style>
                         </div>
                     </div>
                 </div>

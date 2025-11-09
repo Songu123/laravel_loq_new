@@ -399,7 +399,17 @@ class StudentController extends Controller
             $questions = $questions->shuffle();
         }
 
-        return view('student.exams.take', compact('exam', 'questions'));
+        // Create attempt when starting the exam (for violation tracking)
+        $attempt = ExamAttempt::create([
+            'exam_id' => $exam->id,
+            'user_id' => auth()->id(),
+            'total_questions' => $questions->count(),
+            'started_at' => now(),
+            'completed_at' => null, // Will be set when submitting
+            'time_spent' => 0, // Will be calculated when submitting
+        ]);
+
+        return view('student.exams.take', compact('exam', 'questions', 'attempt'));
     }
 
     /**
@@ -413,12 +423,14 @@ class StudentController extends Controller
             // Get all questions first
             $questions = $exam->questions()->with('answers')->get();
             
-            // Create attempt
-            $attempt = ExamAttempt::create([
-                'exam_id' => $exam->id,
-                'user_id' => auth()->id(),
-                'total_questions' => $questions->count(), // Use actual count
-                'started_at' => now()->subSeconds($request->time_spent ?? 0),
+            // Get the existing attempt (created when starting the exam)
+            $attempt = ExamAttempt::where('id', $request->attempt_id)
+                ->where('user_id', auth()->id())
+                ->where('exam_id', $exam->id)
+                ->firstOrFail();
+            
+            // Update attempt completion details
+            $attempt->update([
                 'completed_at' => now(),
                 'time_spent' => $request->time_spent ?? 0,
             ]);

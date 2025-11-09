@@ -201,9 +201,20 @@ class ClassController extends Controller
      */
     public function getViolations(ExamAttempt $attempt)
     {
-        // Verify teacher owns the exam
-        if ($attempt->exam->created_by !== Auth::id()) {
-            abort(403, 'Bạn không có quyền xem vi phạm này.');
+        $teacherId = Auth::id();
+        
+        // Verify teacher has permission to view this attempt
+        // Allow if: 1) Teacher created the exam, OR 2) Exam is in teacher's class
+        $isExamCreator = $attempt->exam->created_by === $teacherId;
+        $isClassTeacher = $attempt->exam->classes()
+            ->where('teacher_id', $teacherId)
+            ->exists();
+        
+        if (!$isExamCreator && !$isClassTeacher) {
+            return response()->json([
+                'error' => 'Unauthorized access',
+                'message' => 'Bạn không có quyền xem vi phạm này.'
+            ], 403);
         }
 
         $violations = $attempt->violations()
