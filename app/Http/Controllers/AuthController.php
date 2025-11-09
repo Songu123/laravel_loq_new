@@ -39,7 +39,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required','email','max:255', Rule::unique('users','email')],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => 'required|string|min:6|confirmed',
             'role' => 'required|in:admin,teacher,student',
             'student_id' => 'nullable|string|max:20',
@@ -68,7 +68,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required','email','max:255', Rule::unique('users','email')],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => 'required|string|min:6|confirmed',
             'phone' => 'nullable|string|max:15',
             'address' => 'nullable|string|max:500',
@@ -92,7 +92,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required','email','max:255', Rule::unique('users','email')],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => 'required|string|min:6|confirmed',
             'phone' => 'nullable|string|max:15',
             'address' => 'nullable|string|max:500',
@@ -107,7 +107,10 @@ class AuthController extends Controller
             'address' => $data['address'] ?? null,
         ]);
 
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
+
         return redirect()->route('teacher.dashboard')->with('success', 'Đăng ký Giáo viên thành công!');
     }
 
@@ -116,7 +119,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required','email','max:255', Rule::unique('users','email')],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => 'required|string|min:6|confirmed',
             'student_id' => 'nullable|string|max:20',
             'phone' => 'nullable|string|max:15',
@@ -133,7 +136,10 @@ class AuthController extends Controller
             'address' => $data['address'] ?? null,
         ]);
 
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
+        
         return redirect()->route('student.dashboard')->with('success', 'Đăng ký Học sinh thành công!');
     }
 
@@ -193,7 +199,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();
-            
+
             // Check if user is admin or teacher
             if ($user->role === 'admin') {
                 $request->session()->regenerate();
@@ -226,7 +232,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();
-            
+
             // Check if user is teacher
             if ($user->role === 'teacher') {
                 $request->session()->regenerate();
@@ -256,7 +262,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();
-            
+
             // Check if user is student
             if ($user->role === 'student') {
                 $request->session()->regenerate();
@@ -288,7 +294,7 @@ class AuthController extends Controller
      */
     private function redirectBasedOnRole($user)
     {
-        return match($user->role) {
+        return match ($user->role) {
             'admin' => redirect()->route('dashboard')->with('success', 'Đăng nhập thành công!'),
             'teacher' => redirect()->route('teacher.dashboard')->with('success', 'Đăng nhập thành công!'),
             'student' => redirect()->route('home')->with('success', 'Đăng nhập thành công!'),

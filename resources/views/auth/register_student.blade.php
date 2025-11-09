@@ -5,6 +5,7 @@
 @section('auth-subtitle', 'Tạo tài khoản học sinh cho hệ thống LOQ')
 
 @section('auth-content')
+<div data-role="student">
 <form method="POST" action="{{ route('register.student.post') }}" class="auth-form">
     @csrf
     
@@ -131,7 +132,7 @@
     </div>
 
     <!-- Submit Button -->
-    <button type="submit" class="btn btn-info btn-auth">
+    <button type="submit" class="btn btn-primary btn-auth">
         <i class="bi bi-person-plus me-2"></i>Đăng ký Học sinh
     </button>
 </form>
@@ -140,14 +141,14 @@
 <div class="auth-links">
     <p class="mb-3">Đã có tài khoản?</p>
     <div class="d-flex gap-2 flex-wrap justify-content-center">
-        <a href="{{ route('login.admin') }}" class="btn btn-outline-primary btn-sm">
-            <i class="bi bi-shield-check me-1"></i>Đăng nhập Admin
+        <a href="{{ route('login.student') }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập Student
         </a>
-        <a href="{{ route('login.teacher') }}" class="btn btn-outline-success btn-sm">
+        <a href="{{ route('login.teacher') }}" class="btn btn-outline-warning btn-sm">
             <i class="bi bi-mortarboard me-1"></i>Đăng nhập Teacher
         </a>
-        <a href="{{ route('login.student') }}" class="btn btn-outline-info btn-sm">
-            <i class="bi bi-box-arrow-in-right me-1"></i>Đăng nhập Student
+        <a href="{{ route('login.admin') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-shield-check me-1"></i>Đăng nhập Admin
         </a>
     </div>
 </div>
@@ -162,4 +163,149 @@
         Đăng ký với Google
     </a>
 </div>
+</div>
+
+<style>
+/* Student Theme Override */
+[data-role="student"] .auth-background {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1920&h=1080&fit=crop') center/cover !important;
+}
+
+[data-role="student"] .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+[data-role="student"] .btn-primary:hover {
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4) !important;
+}
+
+[data-role="student"] .btn-outline-primary {
+    color: #667eea !important;
+    border-color: #667eea !important;
+}
+
+[data-role="student"] .btn-outline-primary:hover {
+    background: #667eea !important;
+    color: white !important;
+}
+
+[data-role="student"] .form-control:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+}
+
+[data-role="student"] .auth-logo-mobile {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Enhanced Form Styles */
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form .form-label {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.625rem;
+}
+
+.auth-form .form-label i {
+    color: #667eea;
+    font-size: 1.1rem;
+}
+
+.password-input {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.2s;
+}
+
+.password-toggle:hover {
+    color: #667eea;
+}
+
+.auth-links {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.auth-links p {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.auth-links .btn {
+    border-radius: 50px;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s;
+}
+
+.oauth-section {
+    margin-top: 1.5rem;
+}
+
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.divider span {
+    position: relative;
+    background: white;
+    padding: 0 1rem;
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+.btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: white;
+    color: #374151;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-google:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+</style>
 @endsection

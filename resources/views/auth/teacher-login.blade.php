@@ -1,5 +1,15 @@
 @extends('layouts.auth')
 
+@section('body-class', 'auth-page')
+
+@push('styles')
+<style>
+    body.auth-page {
+        background: #f59e0b;
+    }
+</style>
+@endpush
+
 @section('auth-title', 'Đăng nhập - Giáo viên')
 @section('auth-subtitle', 'Đăng nhập để quản lý đề thi, câu hỏi và theo dõi kết quả học sinh')
 
@@ -7,6 +17,7 @@
 @section('form-subtitle', 'Nhập thông tin để tiếp tục')
 
 @section('auth-content')
+<div data-role="teacher">
 <form method="POST" action="{{ route('login.teacher.post') }}" class="auth-form">
     @csrf
     <input type="hidden" name="role" value="teacher">
@@ -84,6 +95,7 @@
         </small>
     </div>
 </form>
+</div>
 @endsection
 
 @section('auth-footer')

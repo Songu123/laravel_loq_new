@@ -25,6 +25,11 @@ use Illuminate\Http\Request;
 
 // Auth::routes(['verify' => true]);
 
+// Auth::routes([
+//     'verify' => true,
+//     'reset' => true,      // Enable password reset
+// ]);
+
 Route::get('/', function () {
     return redirect('/home');
 });
@@ -61,6 +66,28 @@ Route::middleware(('guest'))->group(function () {
     // Face Recognition Login (Admin only)
     Route::get('/face-login', [\App\Http\Controllers\Auth\FaceLoginController::class, 'showForm'])->name('face.login');
     Route::post('/face-verify', [\App\Http\Controllers\Auth\FaceLoginController::class, 'verify'])->name('face.verify');
+
+
+    // Password Reset Routes
+    Route::get('password/reset', [
+        \App\Http\Controllers\Auth\ForgotPasswordController::class, 
+        'showLinkRequestForm'
+    ])->name('password.request');
+    
+    Route::post('password/email', [
+        \App\Http\Controllers\Auth\ForgotPasswordController::class, 
+        'sendResetLinkEmail'
+    ])->name('password.email');
+    
+    Route::get('password/reset/{token}', [
+        \App\Http\Controllers\Auth\ResetPasswordController::class, 
+        'showResetForm'
+    ])->name('password.reset');
+    
+    Route::post('password/reset', [
+        \App\Http\Controllers\Auth\ResetPasswordController::class, 
+        'reset'
+    ])->name('password.update');
 });
 
 // HomeController routes
@@ -120,7 +147,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 // Teacher routes
-Route::middleware(['auth', 'teacher'])->prefix('teacher')->name('teacher.')->group(function () {
+Route::middleware(['auth', 'teacher', 'verified'])->prefix('teacher')->name('teacher.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\Teacher\DashboardController::class, 'index'])
         ->name('dashboard');
     
@@ -177,7 +204,7 @@ Route::middleware(['auth', 'teacher'])->prefix('teacher')->name('teacher.')->gro
 });
 
 // Student routes
-Route::middleware(['auth', 'student'])->prefix('student')->name('student.')->group(function () {
+Route::middleware(['auth', 'student','verified'])->prefix('student')->name('student.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [\App\Http\Controllers\Student\StudentController::class, 'dashboard'])->name('dashboard');
     

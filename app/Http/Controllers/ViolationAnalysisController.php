@@ -58,10 +58,18 @@ class ViolationAnalysisController extends Controller
     public function getAttemptViolations($attemptId)
     {
         $attempt = ExamAttempt::findOrFail($attemptId);
+        $user = Auth::user();
         
-        // Check authorization (teacher or owner)
-        if (Auth::user()->role !== 'teacher' && $attempt->user_id !== Auth::id()) {
-            abort(403);
+        // Check authorization
+        // Allow if: 1) Owner, 2) Teacher who created exam, 3) Teacher who owns class with this exam
+        $isOwner = $attempt->user_id === $user->id;
+        $isExamCreator = $attempt->exam->created_by === $user->id;
+        $isClassTeacher = $attempt->exam->classes()
+            ->where('teacher_id', $user->id)
+            ->exists();
+        
+        if (!$isOwner && !$isExamCreator && !$isClassTeacher) {
+            abort(403, 'Unauthorized access to this attempt');
         }
 
         $violations = ExamViolation::where('attempt_id', $attemptId)
@@ -407,15 +415,236 @@ class ViolationAnalysisController extends Controller
         return 'Không có hành động';
     }
 
+    /**
+     * Show flagged attempts for teacher
+     */
+    public function flaggedAttempts(Request $request)
+    {
+        $teacherId = Auth::id();
+        
+        $query = ExamAttempt::with(['user', 'exam.category'])
+            ->withCount([
+                'violations',
+                'violations as high_severity_count' => function ($q) {
+                    $q->where('severity', '>=', 3);
+                }
+            ])
+            ->whereHas('violations', function($q) {
+                // Có ít nhất 1 vi phạm
+                $q->select(DB::raw('1'));
+            })
+            // ONLY show attempts from exams that:
+            // 1. Teacher created, OR
+            // 2. Belong to teacher's classes
+            ->whereHas('exam', function($q) use ($teacherId) {
+                $q->where(function($subQ) use ($teacherId) {
+                    // Exams created by this teacher
+                    $subQ->where('created_by', $teacherId)
+                        // OR exams in teacher's classes
+                        ->orWhereHas('classes', function($classQ) use ($teacherId) {
+                            $classQ->where('teacher_id', $teacherId);
+                        });
+                });
+            })
+            ->latest();
+        
+        // Apply filters
+        if ($request->exam_id) {
+            $query->where('exam_id', $request->exam_id);
+        }
+        
+        if ($request->violation_type) {
+            $query->whereHas('violations', function($q) use ($request) {
+                $q->where('violation_type', $request->violation_type);
+            });
+        }
+        
+        if ($request->severity) {
+            $query->whereHas('violations', function($q) use ($request) {
+                $q->where('severity', $request->severity);
+            });
+        }
+        
+        $attempts = $query->paginate(20);
+        
+        // Load violations relationship for each attempt
+        $attempts->load('violations');
+        
+        return view('teacher.violations.flagged-attempts', compact('attempts'));
+    }
+
+    /**
+     * Show violation report for specific attempt
+     */
+    public function violationReport($attemptId)
+    {
+        $teacherId = Auth::id();
+        
+        $attempt = ExamAttempt::with([
+            'user', 
+            'exam.category', 
+            'violations' => function($q) {
+                $q->orderBy('violated_at', 'asc');
+            },
+            'answers.question'
+        ])
+        // Check if attempt belongs to teacher's exams
+        ->whereHas('exam', function($q) use ($teacherId) {
+            $q->where(function($subQ) use ($teacherId) {
+                // Exams created by this teacher
+                $subQ->where('created_by', $teacherId)
+                    // OR exams in teacher's classes
+                    ->orWhereHas('classes', function($classQ) use ($teacherId) {
+                        $classQ->where('teacher_id', $teacherId);
+                    });
+            });
+        })
+        ->findOrFail($attemptId);
+        
+        // Calculate statistics
+        $stats = [
+            'total_violations' => $attempt->violations->count(),
+            'by_type' => $attempt->violations->groupBy('violation_type')
+                ->map(function($group) {
+                    return [
+                        'count' => $group->count(),
+                        'text' => $group->first()->getViolationTypeText(),
+                        'severity' => $group->avg('severity')
+                    ];
+                }),
+            'by_severity' => $attempt->violations->groupBy('severity')
+                ->map(function($group) {
+                    return [
+                        'count' => $group->count(),
+                        'text' => $group->first()->getSeverityText(),
+                        'color' => $group->first()->getSeverityBadgeColor()
+                    ];
+                }),
+            'high_severity_count' => $attempt->violations->where('severity', '>=', 3)->count(),
+            'critical_count' => $attempt->violations->where('severity', 4)->count(),
+            'timeline' => $attempt->violations->sortBy('violated_at')->values()
+        ];
+        
+        // Risk assessment
+        $riskScore = $this->calculateRiskScore($attempt);
+        $riskLevel = $this->getRiskLevelFromScore($riskScore);
+        $recommendation = $this->getRecommendedAction($riskScore);
+        
+        return view('teacher.violations.report', compact('attempt', 'stats', 'riskScore', 'riskLevel', 'recommendation'));
+    }
+
+    /**
+     * Calculate risk score for attempt
+     */
+    private function calculateRiskScore($attempt)
+    {
+        $score = 0;
+        $violations = $attempt->violations;
+        
+        // +10 points per violation
+        $score += $violations->count() * 10;
+        
+        // +30 points per critical violation (severity 4)
+        $score += $violations->where('severity', 4)->count() * 30;
+        
+        // +20 points per high severity violation (severity 3)
+        $score += $violations->where('severity', 3)->count() * 20;
+        
+        // +10 points per medium severity violation (severity 2)
+        $score += $violations->where('severity', 2)->count() * 10;
+        
+        return min(100, $score);
+    }
+
+    /**
+     * Analyze pattern across violations
+     */
+    public function analyzePattern(Request $request)
+    {
+        $teacherId = Auth::id();
+        
+        $query = ExamViolation::with(['user', 'exam'])
+            // ONLY violations from teacher's exams
+            ->whereHas('exam', function($q) use ($teacherId) {
+                $q->where(function($subQ) use ($teacherId) {
+                    // Exams created by this teacher
+                    $subQ->where('created_by', $teacherId)
+                        // OR exams in teacher's classes
+                        ->orWhereHas('classes', function($classQ) use ($teacherId) {
+                            $classQ->where('teacher_id', $teacherId);
+                        });
+                });
+            })
+            ->when($request->exam_id, function($q) use ($request) {
+                $q->where('exam_id', $request->exam_id);
+            })
+            ->when($request->date_from, function($q) use ($request) {
+                $q->where('violated_at', '>=', $request->date_from);
+            })
+            ->when($request->date_to, function($q) use ($request) {
+                $q->where('violated_at', '<=', $request->date_to);
+            });
+        
+        $violations = $query->get();
+        
+        $patterns = [
+            'total_violations' => $violations->count(),
+            'by_type' => $violations->groupBy('violation_type')
+                ->map(function($group) {
+                    return [
+                        'count' => $group->count(),
+                        'text' => $group->first()->getViolationTypeText(),
+                        'percentage' => 0
+                    ];
+                })
+                ->sortByDesc('count'),
+            'by_severity' => $violations->groupBy('severity')
+                ->map(function($group) {
+                    return [
+                        'count' => $group->count(),
+                        'text' => $group->first()->getSeverityText()
+                    ];
+                }),
+            'peak_hours' => $violations->groupBy(function($v) {
+                return $v->violated_at->format('H');
+            })->map->count()->sortByDesc(function($count) {
+                return $count;
+            }),
+            'repeat_offenders' => $violations->groupBy('user_id')
+                ->filter(function($group) { 
+                    return $group->count() >= 5; 
+                })
+                ->map(function($group) {
+                    return [
+                        'user' => $group->first()->user,
+                        'count' => $group->count(),
+                        'types' => $group->pluck('violation_type')->unique()->count()
+                    ];
+                })
+                ->sortByDesc('count')
+                ->take(10)
+        ];
+        
+        // Calculate percentages
+        if ($patterns['total_violations'] > 0) {
+            $patterns['by_type'] = $patterns['by_type']->map(function($item) use ($patterns) {
+                $item['percentage'] = round(($item['count'] / $patterns['total_violations']) * 100, 1);
+                return $item;
+            });
+        }
+        
+        return view('teacher.violations.analysis', compact('patterns', 'violations'));
+    }
+
     // Thêm các helper methods khác...
-    private function analyzeTabSwitchPattern($events) { /* Implementation */ }
-    private function analyzeViolationIntervals($events) { /* Implementation */ }
-    private function analyzeEventsByQuestion($events) { /* Implementation */ }
-    private function calculateBehaviorScore($events) { /* Implementation */ }
-    private function identifyRiskIndicators($events) { /* Implementation */ }
-    private function analyzeAccuracyOverTime($answers) { /* Implementation */ }
-    private function analyzeAnswerChanges($answers) { /* Implementation */ }
-    private function analyzeAnswerStreaks($answers) { /* Implementation */ }
-    private function identifySuspiciousAnswerPatterns($answers) { /* Implementation */ }
-    private function getTimingFlags($tooFast, $unusual, $avg) { /* Implementation */ }
+    private function analyzeTabSwitchPattern($events) { return []; }
+    private function analyzeViolationIntervals($events) { return []; }
+    private function analyzeEventsByQuestion($events) { return []; }
+    private function calculateBehaviorScore($events) { return 0; }
+    private function identifyRiskIndicators($events) { return []; }
+    private function analyzeAccuracyOverTime($answers) { return []; }
+    private function analyzeAnswerChanges($answers) { return []; }
+    private function analyzeAnswerStreaks($answers) { return []; }
+    private function identifySuspiciousAnswerPatterns($answers) { return []; }
+    private function getTimingFlags($tooFast, $unusual, $avg) { return []; }
 }

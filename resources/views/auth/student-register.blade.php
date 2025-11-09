@@ -1,5 +1,15 @@
 @extends('layouts.auth')
 
+@section('body-class', 'auth-page')
+
+@push('styles')
+<style>
+    body.auth-page {
+        background: #667eea;
+    }
+</style>
+@endpush
+
 @section('auth-title', 'Đăng ký - Sinh viên')
 @section('auth-subtitle', 'Tạo tài khoản để tham gia các bài thi trắc nghiệm trực tuyến')
 
@@ -7,6 +17,7 @@
 @section('form-subtitle', 'Điền thông tin để tạo tài khoản')
 
 @section('auth-content')
+<div data-role="student">
 <form method="POST" action="{{ route('register.student.post') }}" class="auth-form">
     @csrf
     <input type="hidden" name="role" value="student">
@@ -134,6 +145,7 @@
         </small>
     </div>
 </form>
+</div>
 @endsection
 
 @section('auth-footer')

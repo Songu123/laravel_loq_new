@@ -63,7 +63,7 @@ body.teacher-dashboard-page footer {
 
 /* Modern Navigation Links */
 .teacher-dashboard-wrapper .sidebar .nav-link {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.75);
     font-weight: 500;
     font-size: 0.95rem;
     border-radius: 12px;
@@ -90,8 +90,13 @@ body.teacher-dashboard-page footer {
 }
 
 .teacher-dashboard-wrapper .sidebar .nav-link i {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 1.15rem;
+    margin-right: 0.75rem;
+}
+
+.teacher-dashboard-wrapper .sidebar .nav-link span {
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .teacher-dashboard-wrapper .sidebar .nav-link:hover {
@@ -99,6 +104,11 @@ body.teacher-dashboard-page footer {
     color: #ffffff;
     transform: translateX(4px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.teacher-dashboard-wrapper .sidebar .nav-link:hover i,
+.teacher-dashboard-wrapper .sidebar .nav-link:hover span {
+    color: #ffffff;
 }
 
 .teacher-dashboard-wrapper .sidebar .nav-link.active {
@@ -111,14 +121,19 @@ body.teacher-dashboard-page footer {
     color: #ffffff;
 }
 
+.teacher-dashboard-wrapper .sidebar .nav-link.active span {
+    color: #ffffff;
+    font-weight: 600;
+}
+
 /* Section Headers */
 .teacher-dashboard-wrapper .nav-section-header {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 0.7rem;
-    opacity: .85;
+    opacity: 1;
     padding: 0 1.5rem;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
@@ -271,6 +286,79 @@ body.teacher-dashboard-page footer {
     color: #667eea;
     border: 2px solid #667eea;
     background: transparent;
+}
+
+/* Dropdown Menu Styling */
+.dropdown-menu {
+    display: none !important; /* Ẩn mặc định */
+    position: absolute;
+    z-index: 1000;
+    min-width: 10rem;
+    padding: 0.5rem 0;
+    margin: 0.125rem 0 0;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.375rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu.show {
+    display: block !important; /* CHỈ hiển thị khi có class show */
+}
+
+.dropdown-menu-end {
+    right: 0;
+    left: auto;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    clear: both;
+    font-weight: 400;
+    color: #212529;
+    text-align: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    color: #1e293b;
+    background-color: #f8f9fa;
+}
+
+.dropdown-divider {
+    height: 0;
+    margin: 0.5rem 0;
+    overflow: hidden;
+    border-top: 1px solid #e5e7eb;
+}
+
+.dropdown-header {
+    display: block;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    color: #6c757d;
+    white-space: nowrap;
+}
+
+.user-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
 }
 
 .teacher-dashboard-wrapper .btn-outline-primary:hover {
@@ -765,6 +853,20 @@ body.teacher-dashboard-page footer {
             </div>
             
             <div class="nav-section">
+                <div class="nav-section-header">An toàn & Bảo mật</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{{ route('teacher.violations.flagged') }}" 
+                           class="nav-link {{ request()->routeIs('teacher.violations.*') ? 'active' : '' }}"
+                           data-label="Vi phạm & Gian lận">
+                            <i class="bi bi-shield-exclamation"></i>
+                            <span>Vi phạm & Gian lận</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
                 <div class="nav-section-header">Cài đặt</div>
                 <ul class="nav-list">
                     <li class="nav-item">
@@ -851,13 +953,17 @@ body.teacher-dashboard-page footer {
                 
                 <!-- User Menu -->
                 <div class="dropdown">
-                    <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle d-flex align-items-center" 
+                            type="button" 
+                            id="userDropdown"
+                            data-bs-toggle="dropdown" 
+                            aria-expanded="false">
                         <div class="user-avatar-small me-2">
                             {{ strtoupper(substr(Auth::user()->name ?? 'T', 0, 1)) }}
                         </div>
                         <span class="d-none d-md-inline">{{ Auth::user()->name ?? 'Teacher' }}</span>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                         <li><h6 class="dropdown-header">{{ Auth::user()->email ?? 'teacher@example.com' }}</h6></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Hồ sơ cá nhân</a></li>
@@ -969,6 +1075,51 @@ document.addEventListener('DOMContentLoaded', function() {
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl);
     });
+    
+    // Initialize Dropdown Toggle
+    const dropdownButton = document.getElementById('userDropdown');
+    if (dropdownButton) {
+        console.log('✅ Dropdown button found');
+        
+        dropdownButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const menu = this.nextElementSibling;
+            const isCurrentlyShown = menu.classList.contains('show');
+            
+            // Close all other dropdowns first
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => {
+                m.classList.remove('show');
+            });
+            
+            // Toggle this dropdown
+            if (!isCurrentlyShown) {
+                menu.classList.add('show');
+                this.setAttribute('aria-expanded', 'true');
+                console.log('✅ Dropdown OPENED');
+            } else {
+                menu.classList.remove('show');
+                this.setAttribute('aria-expanded', 'false');
+                console.log('✅ Dropdown CLOSED');
+            }
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                dropdownButton.setAttribute('aria-expanded', 'false');
+                console.log('✅ Dropdown closed (clicked outside)');
+            }
+        });
+        
+        console.log('✅ Dropdown event listeners attached');
+    } else {
+        console.error('❌ Dropdown button #userDropdown NOT found!');
+    }
     
     // Auto-collapse sidebar on mobile when clicking nav links
     const navLinks = document.querySelectorAll('.sidebar .nav-link');
